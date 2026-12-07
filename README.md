@@ -4,6 +4,10 @@ Painel que mostra **quanto cada banco cobra de juros no Brasil**, por modalidade
 
 **👉 Acesse:** https://jmarcelogomesparreira-ship-it.github.io/lupa-dos-juros/
 
+![Visão geral do painel](geral.png)
+
+![Simulador de parcelas por banco](simulador.png)
+
 ## O que dá pra fazer
 
 | Tela | Para quê |
