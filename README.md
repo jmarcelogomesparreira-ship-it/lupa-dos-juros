@@ -4,22 +4,22 @@ Painel que mostra **quanto cada banco cobra de juros no Brasil**, por modalidade
 
 **👉 Acesse:** https://jmarcelogomesparreira-ship-it.github.io/lupa-dos-juros/
 
-![Visão geral do painel](geral.png)
+![Tela inicial do painel](geral.png)
 
 ![Simulador de parcelas por banco](simulador.png)
 
 ## O que dá pra fazer
 
-| Tela | Para quê |
+| Aba | Para quê |
 |---|---|
-| **Visão geral** | Indicadores com tendência dos últimos 24 meses e a faixa "mais barato → mediana → mais caro" de cada modalidade |
-| **Ranking por modalidade** | Todos os bancos, do mais barato ao mais caro, com busca e filtro "só bancos conhecidos" |
-| **Simulador** | Valor + prazo → parcela, total pago e juros em cada banco (tabela Price) e quanto você economiza trocando de banco |
-| **Evolução** | Taxa de até 3 bancos contra a mediana e a faixa do mercado, mês a mês; spread sobre a Selic |
-| **Raio-X do banco** | Onde um banco é barato e onde é caro, em todas as modalidades |
-| **Tabela completa** | Todas as taxas, com ordenação, filtro e download em CSV |
+| **Início** | Escolha o tipo de crédito (carro, cartão, consignado, casa…) e veja o mais barato, o normal do mercado e o mais caro, com uma conta rápida arrastando valor e prazo |
+| **Simular** | Parcela, total pago e juros em todos os bancos, comparando com o seu |
+| **Ranking** | Todos os bancos, do mais barato ao mais caro, com busca e filtro "só bancos conhecidos" |
+| **Meu banco** | Onde um banco é barato e onde é caro, em todos os tipos de crédito |
+| **Histórico** | Até 3 bancos contra o mercado nos últimos 24 meses, além do spread sobre a Selic |
+| **Tabela** | Todas as taxas, com ordenação, filtro e download em CSV |
 
-Também tem **modo TV** (as telas giram sozinhas, para deixar numa televisão) e **tema escuro**.
+**Feito para qualquer pessoa usar:** tour guiado na primeira visita, botão **?** com explicação em cada quadro e uma **Central de ajuda** com passo a passo, glossário (CET, mediana, consignado, spread…) e dúvidas frequentes. Também tem tema escuro, modo TV e uma barra de navegação embaixo no celular.
 
 ## Dados
 
@@ -41,7 +41,7 @@ GitHub Actions (todo dia)
 
 - `coleta.py`: Python puro, sem dependências. Busca, limpa e resume os dados.
 - `dados.js`: os dados prontos para o painel. Com ele, o `index.html` abre até com duplo clique, sem servidor.
-- `index.html`: o painel inteiro num arquivo só (HTML, CSS e JS, gráficos em SVG próprio, sem bibliotecas).
+- `index.html`: o painel inteiro num arquivo só (HTML, CSS e JS, gráficos em SVG próprio, sem bibliotecas de gráfico).
 - `.github/workflows/atualizar.yml`: o robô que roda a coleta todo dia e salva os dados novos.
 
 ### Rodar no seu computador

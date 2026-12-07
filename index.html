@@ -2,343 +2,535 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lupa dos Juros — Comparador de juros por banco</title>
-<meta name="description" content="Compare a taxa de juros de cada banco no Brasil, por modalidade, com dados oficiais do Banco Central.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='26' cy='26' r='17' fill='none' stroke='%23f2b705' stroke-width='7'/><path d='M38 38l16 16' stroke='%232b2f33' stroke-width='9' stroke-linecap='round'/></svg>">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lupa dos Juros — Descubra qual banco cobra menos</title>
+<meta name="description" content="Compare a taxa de juros de cada banco no Brasil, com dados oficiais do Banco Central. Simule a parcela e descubra quanto você economiza.">
+<meta name="theme-color" content="#4f46e5">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%234f46e5'/><circle cx='28' cy='28' r='13' fill='none' stroke='white' stroke-width='6'/><path d='M38 38l12 12' stroke='%2334d399' stroke-width='7' stroke-linecap='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#e6e4df; --card:#ffffff; --card2:#f6f5f2; --line:#dcd9d2; --grid:#ecebe7;
-  --ink:#1f2326; --ink2:#5d636a; --ink3:#8b9097;
-  --side:#2b2f33; --side2:#363b40; --sideInk:#d7dadd;
-  --yel:#f2b705; --yelInk:#3a2f00;
-  --good:#0f7b3a; --goodBg:#e3f3e8; --bad:#b4261c; --badBg:#fbe7e5; --warn:#8a5a00; --warnBg:#fff3cf;
-  --s1:#257de0; --s2:#f47230; --s3:#00b894; --med:#8b9097; --band:#e7e5e0;
-  --shadow:0 1px 2px rgba(0,0,0,.06),0 4px 14px rgba(0,0,0,.05);
-  --r:12px;
+  --bg:#f3f4fb; --card:#ffffff; --card2:#f6f7fd; --line:#e6e8f2; --grid:#eef0f7;
+  --ink:#16172b; --ink2:#5b5f7a; --ink3:#9295ad;
+  --brand:#4f46e5; --brand2:#7c3aed; --sky:#0ea5e9; --brandSoft:#eef0ff;
+  --grad:linear-gradient(135deg,#4338ca 0%,#6d28d9 55%,#0e7fc9 100%);
+  --good:#059669; --goodBg:#e5f8f0; --goodGrad:linear-gradient(135deg,#10b981,#059669);
+  --bad:#e11d48; --badBg:#ffe9ee; --badGrad:linear-gradient(135deg,#fb7185,#e11d48);
+  --mid:#4f46e5; --midGrad:linear-gradient(135deg,#818cf8,#4f46e5);
+  --warn:#9a6700; --warnBg:#fff4d6;
+  --s1:#257de0; --s2:#f47230; --s3:#00b894; --med:#9295ad; --band:#eceefa;
+  --shadow:0 1px 2px rgba(22,23,43,.04),0 8px 24px rgba(22,23,43,.06);
+  --shadowLg:0 18px 50px rgba(67,56,202,.18);
+  --r:22px; --r2:14px;
+  --font:"Plus Jakarta Sans","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
 }
 [data-theme=dark]{
-  --bg:#17191b; --card:#202326; --card2:#282b2f; --line:#33373c; --grid:#2c3034;
-  --ink:#eceeef; --ink2:#a9aeb3; --ink3:#7d838a;
-  --side:#111314; --side2:#1d2023; --sideInk:#c9cdd1;
-  --good:#3fbf6f; --goodBg:#18301f; --bad:#ff7b70; --badBg:#3a1d1b; --warn:#f2c14e; --warnBg:#3a3016;
-  --s1:#338ced; --s2:#e76624; --s3:#00a888; --med:#7d838a; --band:#2a2e32;
-  --shadow:none;
+  --bg:#0f1020; --card:#191a2e; --card2:#212339; --line:#2a2c46; --grid:#24263e;
+  --ink:#eef0ff; --ink2:#a9acc8; --ink3:#7a7d9c; --brandSoft:#25264a;
+  --goodBg:#0f2f25; --badBg:#3a1621; --warnBg:#3a3016; --warn:#f2c14e;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; --med:#7a7d9c; --band:#25273f;
+  --shadow:none; --shadowLg:0 18px 50px rgba(0,0,0,.4);
 }
 *{box-sizing:border-box}
-html,body{margin:0;height:100%}
-body{font:14px/1.45 "Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);display:flex}
+html{scroll-behavior:smooth}
+body{margin:0;font:15px/1.5 var(--font);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
 button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--brand)}
 .tnum{font-variant-numeric:tabular-nums}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
 
-/* ---------- menu lateral ---------- */
-aside{width:236px;flex:0 0 236px;background:var(--side);color:var(--sideInk);display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
-.zebra{height:10px;background:repeating-linear-gradient(-45deg,var(--yel) 0 14px,#1d1f21 14px 28px)}
-.brand{display:flex;gap:10px;align-items:center;padding:18px 18px 14px}
-.brand svg{flex:0 0 34px}
-.brand b{display:block;color:#fff;font-size:17px;letter-spacing:.3px}
-.brand small{color:#9aa0a6;font-size:11.5px}
-nav{padding:6px 10px;display:flex;flex-direction:column;gap:2px;flex:1}
-nav button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;color:var(--sideInk)}
-nav button:hover{background:var(--side2)}
-nav button.on{background:var(--yel);color:var(--yelInk);font-weight:600}
-nav button svg{width:18px;height:18px;flex:0 0 18px}
-.sidefoot{padding:14px 16px;font-size:11.5px;color:#9aa0a6;border-top:1px solid #3a3f44}
-.sidefoot button{all:unset;cursor:pointer;display:block;margin:6px 0;color:var(--sideInk)}
-.sidefoot button:hover{color:var(--yel)}
+/* ---------- topo ---------- */
+.top{background:var(--grad);color:#fff;position:relative;overflow:hidden}
+.top::before,.top::after{content:"";position:absolute;border-radius:50%;filter:blur(2px);opacity:.25;pointer-events:none}
+.top::before{width:420px;height:420px;right:-120px;top:-200px;background:radial-gradient(circle,#34d399,transparent 65%)}
+.top::after{width:360px;height:360px;left:-140px;bottom:-240px;background:radial-gradient(circle,#38bdf8,transparent 65%)}
+.bar{display:flex;align-items:center;gap:16px;height:68px;position:relative;z-index:2}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.2px;color:#fff;text-decoration:none;white-space:nowrap}
+.logo .ic{width:36px;height:36px;border-radius:11px;background:rgba(255,255,255,.18);display:grid;place-items:center;backdrop-filter:blur(6px)}
+.tabs{display:flex;gap:4px;background:rgba(255,255,255,.12);padding:4px;border-radius:999px;margin-left:12px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{all:unset;cursor:pointer;padding:8px 15px;border-radius:999px;font-weight:600;font-size:14px;color:rgba(255,255,255,.85);white-space:nowrap;transition:background .2s,color .2s}
+.tabs button:hover{background:rgba(255,255,255,.14);color:#fff}
+.tabs button.on{background:#fff;color:var(--brand)}
+.tools{margin-left:auto;display:flex;gap:8px;align-items:center}
+.ibtn{width:40px;height:40px;border-radius:12px;border:0;background:rgba(255,255,255,.16);color:#fff;display:grid;place-items:center;transition:background .2s}
+.ibtn:hover{background:rgba(255,255,255,.28)}
+.ibtn svg{width:20px;height:20px}
+.helpbtn{display:flex;align-items:center;gap:8px;border:0;background:#fff;color:var(--brand);font-weight:700;border-radius:12px;padding:0 14px;height:40px;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.more{position:relative}
+.menu{position:absolute;right:0;top:48px;background:var(--card);color:var(--ink);border-radius:16px;box-shadow:var(--shadowLg);padding:8px;min-width:220px;display:none;z-index:40;border:1px solid var(--line)}
+.menu.open{display:block}
+.menu button{all:unset;cursor:pointer;display:flex;gap:10px;align-items:center;width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;font-weight:600;font-size:14px}
+.menu button:hover{background:var(--card2)}
+.menu small{display:block;padding:8px 12px 4px;color:var(--ink3);font-size:12px}
 
-/* ---------- conteúdo ---------- */
-main{flex:1;min-width:0;padding:22px 26px 40px}
-header.top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
-header.top h1{margin:0;font-size:22px}
-header.top p{margin:2px 0 0;color:var(--ink2)}
-.pill{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12.5px;color:var(--ink2)}
-.pill i{width:8px;height:8px;border-radius:50%;background:var(--good);display:inline-block}
+.hero{position:relative;z-index:2;padding:22px 0 92px}
+.hero h1{margin:0;font-size:clamp(24px,3.4vw,36px);line-height:1.15;letter-spacing:-.6px;font-weight:800;max-width:760px}
+.hero p{margin:8px 0 0;color:rgba(255,255,255,.85);font-size:16px;max-width:680px}
+.hero .when{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:rgba(255,255,255,.14);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600}
+.hero .when i{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 4px rgba(52,211,153,.25)}
+
+main{position:relative;z-index:3;margin-top:-72px;padding-bottom:60px}
 .view{display:none}
-.view.on{display:block;animation:fade .25s ease}
-@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
-.grid{display:grid;gap:14px}
-.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
-.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
-.g32{grid-template-columns:3fr 2fr}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:16px 18px;min-width:0}
-.card h2{font-size:15px;margin:0 0 2px}
-.card .sub{color:var(--ink2);font-size:12.5px;margin:0 0 12px}
-.kpi .lbl{color:var(--ink2);font-size:12.5px}
-.kpi .val{font-size:26px;font-weight:700;margin:4px 0 2px}
-.kpi .det{font-size:12px;color:var(--ink3)}
-.kpi svg{display:block;margin-top:8px}
-.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
-.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:3px}
-.seg button{all:unset;cursor:pointer;padding:6px 14px;border-radius:7px;color:var(--ink2);font-weight:600;font-size:13px}
-.seg button.on{background:var(--side);color:#fff}
-select,input[type=text],input[type=number]{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:8px 10px;min-width:0}
-select:focus,input:focus{outline:2px solid var(--yel);outline-offset:1px}
-label.chk{display:inline-flex;gap:6px;align-items:center;color:var(--ink2);cursor:pointer;font-size:13px}
-.muted{color:var(--ink2)}
-.small{font-size:12px}
+.view.on{display:block;animation:up .3s ease}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
 
-/* ranking */
-.rank{display:flex;flex-direction:column;gap:3px;max-height:640px;overflow:auto;padding-right:4px}
-.row{display:grid;grid-template-columns:34px minmax(150px,240px) 1fr 92px;gap:10px;align-items:center;padding:5px 6px;border-radius:7px;cursor:default}
-.row:hover{background:var(--card2)}
-.row .pos{color:var(--ink3);text-align:right;font-size:12px}
-.row .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.row .nm.big{font-weight:600}
-.bar{height:14px;background:var(--grid);border-radius:0 4px 4px 0;position:relative}
-.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0;background:var(--s1)}
-.bar b{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink2)}
-.row .tx{text-align:right;font-weight:600}
-.row.hl{background:#fff7d6}
-[data-theme=dark] .row.hl{background:#3a3214}
-.tag{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:4px;margin-left:6px;vertical-align:1px}
+/* ---------- cartões ---------- */
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:22px;border:1px solid var(--line);min-width:0;position:relative}
+.card h2{margin:0;font-size:18px;letter-spacing:-.2px;display:flex;align-items:center;gap:8px}
+.card .sub{margin:4px 0 16px;color:var(--ink2);font-size:14px}
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g64{grid-template-columns:3fr 2fr}
+.mt{margin-top:16px}
+.muted{color:var(--ink2)} .small{font-size:13px}
+
+/* botão "?" */
+.q{width:22px;height:22px;border-radius:50%;border:0;background:var(--brandSoft);color:var(--brand);font-weight:800;font-size:12px;display:inline-grid;place-items:center;flex:0 0 22px;vertical-align:middle;transition:transform .15s}
+.q:hover{transform:scale(1.12);background:var(--brand);color:#fff}
+.pop{position:absolute;z-index:60;background:var(--ink);color:#fff;border-radius:14px;padding:14px 16px;max-width:320px;font-size:13.5px;line-height:1.5;box-shadow:var(--shadowLg);display:none}
+[data-theme=dark] .pop{background:#2d2f52}
+.pop b{display:block;font-size:14px;margin-bottom:4px;color:#a5b4fc}
+.pop .x{position:absolute;right:8px;top:6px;border:0;background:none;color:#fff;opacity:.6;font-size:16px}
+
+/* chips de crédito */
+.pick{padding:22px 22px 18px}
+.pick h2{font-size:20px}
+.segs{display:inline-flex;background:var(--card2);border-radius:999px;padding:4px;margin-left:auto;border:1px solid var(--line)}
+.segs button{all:unset;cursor:pointer;padding:7px 14px;border-radius:999px;font-weight:700;font-size:13px;color:var(--ink2)}
+.segs button.on{background:var(--ink);color:#fff}
+[data-theme=dark] .segs button.on{background:#fff;color:#111}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px;margin-top:16px}
+.chip{all:unset;cursor:pointer;box-sizing:border-box;display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:18px;background:var(--card2);border:2px solid transparent;transition:transform .15s,border-color .15s,background .15s;min-height:92px}
+.chip:hover{transform:translateY(-2px);border-color:var(--line)}
+.chip .em{font-size:26px;line-height:1}
+.chip b{font-size:14px;line-height:1.25}
+.chip small{color:var(--ink3);font-size:12px}
+.chip.on{background:var(--brandSoft);border-color:var(--brand)}
+.chip.on b{color:var(--brand)}
+[data-theme=dark] .chip.on b{color:#a5b4fc}
+
+/* três cartões grandes */
+.big3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.bigc{border-radius:var(--r);padding:20px;color:#fff;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.bigc::after{content:"";position:absolute;right:-40px;bottom:-60px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.12)}
+.bigc.g{background:var(--goodGrad)} .bigc.m{background:var(--midGrad)} .bigc.r{background:var(--badGrad)}
+.bigc .lb{font-weight:700;font-size:13px;opacity:.92;display:flex;align-items:center;gap:6px}
+.bigc .vl{font-size:36px;font-weight:800;letter-spacing:-1px;margin:6px 0 2px}
+.bigc .vl small{font-size:15px;font-weight:600;opacity:.85;letter-spacing:0}
+.bigc .bk{font-weight:600;font-size:14px;opacity:.95;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bigc .hint{font-size:12.5px;opacity:.85;margin-top:8px}
+.bigc .q{background:rgba(255,255,255,.25);color:#fff}
+
+/* mini simulador */
+.slider{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.slider .row1{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.slider label{font-weight:600;color:var(--ink2);font-size:14px}
+.slider output{font-weight:800;font-size:20px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:999px;background:linear-gradient(90deg,var(--brand) var(--p,50%),var(--grid) var(--p,50%));outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:3px solid var(--brand);box-shadow:0 2px 8px rgba(79,70,229,.35);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--brand);cursor:pointer}
+.save{border-radius:18px;padding:16px 18px;background:var(--goodBg);display:flex;gap:14px;align-items:center}
+.save .em{font-size:30px}
+.save b{font-size:22px;color:var(--good);display:block;letter-spacing:-.4px}
+
+/* lista de bancos */
+.blist{display:flex;flex-direction:column;gap:6px}
+.bi{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border-radius:16px;background:var(--card2);transition:background .15s}
+.bi:hover{background:var(--brandSoft)}
+.av{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:14px;color:#fff}
+.bi .nm{font-weight:700;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bi .ds{font-size:12.5px;color:var(--ink3)}
+.bi .tx{text-align:right;font-weight:800;font-size:16px}
+.bi .tx small{display:block;font-weight:600;font-size:12px;color:var(--ink3)}
+.meter{height:6px;border-radius:999px;background:var(--grid);margin-top:6px;overflow:hidden}
+.meter i{display:block;height:100%;border-radius:999px;background:var(--brand)}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:1px}
 .tag.at{background:var(--warnBg);color:var(--warn)}
 .tag.best{background:var(--goodBg);color:var(--good)}
-.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--ink2);margin:8px 0 0}
+.tag.you{background:var(--brandSoft);color:var(--brand)}
+.link{all:unset;cursor:pointer;color:var(--brand);font-weight:700;font-size:14px;display:inline-flex;gap:6px;align-items:center;margin-top:12px}
+[data-theme=dark] .link{color:#a5b4fc}
+
+/* formulários */
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+select,input[type=text],input[type=number]{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
+select:focus,input:focus{outline:3px solid rgba(79,70,229,.25);border-color:var(--brand)}
+label.chk{display:inline-flex;gap:8px;align-items:center;color:var(--ink2);cursor:pointer;font-size:14px;font-weight:600}
+.fld{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:var(--ink2)}
+
+/* simulador completo */
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.opt{border-radius:var(--r);padding:18px;background:var(--card2);border:2px solid transparent}
+.opt.best{border-color:var(--good);background:var(--goodBg)}
+.opt.worst{border-color:var(--bad);background:var(--badBg)}
+.opt h3{margin:0;font-size:12px;letter-spacing:.6px;text-transform:uppercase;color:var(--ink2)}
+.opt .bk{font-weight:800;margin-top:2px;min-height:24px}
+.opt .pm{font-size:30px;font-weight:800;letter-spacing:-.8px;margin-top:8px}
+.opt dl{display:grid;grid-template-columns:1fr auto;gap:5px 12px;margin:12px 0 0;font-size:13.5px}
+.opt dt{color:var(--ink2)} .opt dd{margin:0;text-align:right;font-weight:700}
+
+/* ranking */
+.rank{display:flex;flex-direction:column;gap:4px;max-height:680px;overflow:auto;padding-right:4px}
+.rr{display:grid;grid-template-columns:34px minmax(140px,250px) 1fr 96px;gap:12px;align-items:center;padding:8px 10px;border-radius:12px}
+.rr:hover{background:var(--card2)}
+.rr.hl{background:var(--brandSoft)}
+.rr .pos{color:var(--ink3);font-weight:700;font-size:13px;text-align:right}
+.rr .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.rr .nm.big{font-weight:800}
+.rr .tx{text-align:right;font-weight:800}
+.hbar{height:12px;border-radius:999px;background:var(--grid);position:relative}
+.hbar i{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:linear-gradient(90deg,#818cf8,var(--brand))}
+.hbar b{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);border-radius:2px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--ink2);margin-top:10px}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .legend i{display:inline-block;width:14px;height:3px;border-radius:2px}
-.legend i.box{height:10px;width:14px;border-radius:3px}
+.legend i.box{height:10px;border-radius:4px}
 
-/* simulador */
-.simform{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
-.simform.sim2{grid-template-columns:1fr 1fr}
-.simform label{display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:var(--ink2)}
-.cmp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.opt{border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;background:var(--card)}
-.opt.best{border:2px solid var(--good)}
-.opt.worst{border:2px solid var(--bad)}
-.opt h3{margin:0 0 2px;font-size:13px;color:var(--ink2);font-weight:600;text-transform:uppercase;letter-spacing:.4px}
-.opt .bk{font-weight:700;font-size:15px;min-height:22px}
-.opt .pm{font-size:28px;font-weight:700;margin:8px 0 0}
-.opt dl{display:grid;grid-template-columns:1fr auto;gap:4px 10px;margin:10px 0 0;font-size:13px}
-.opt dt{color:var(--ink2)}
-.opt dd{margin:0;text-align:right;font-weight:600}
-.callout{margin-top:14px;padding:14px 16px;border-radius:var(--r);background:var(--warnBg);color:var(--ink);border-left:5px solid var(--yel);font-size:15px}
-.callout b{font-size:17px}
+/* resumo */
+.kv{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.kv:last-child{border:0}
+.kv span:last-child{font-weight:700;text-align:right}
 
 /* tabela */
-.tbl{width:100%;border-collapse:collapse;font-size:13px}
-.tbl th{text-align:left;color:var(--ink2);font-weight:600;padding:8px;border-bottom:2px solid var(--line);position:sticky;top:0;background:var(--card);cursor:pointer;white-space:nowrap;user-select:none}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
+.tbl th{text-align:left;color:var(--ink2);font-weight:700;font-size:12.5px;padding:10px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--card);cursor:pointer;white-space:nowrap;user-select:none}
 .tbl th.num,.tbl td.num{text-align:right}
-.tbl td{padding:7px 8px;border-bottom:1px solid var(--grid)}
+.tbl td{padding:10px;border-bottom:1px solid var(--grid)}
 .tbl tr:hover td{background:var(--card2)}
-.tblwrap{max-height:620px;overflow:auto}
-.dif.up{color:var(--bad)} .dif.dn{color:var(--good)}
+.tblwrap{max-height:640px;overflow:auto}
+.dif{font-weight:700}.dif.up{color:var(--bad)}.dif.dn{color:var(--good)}
+
+/* kpi */
+.kpi .lb{color:var(--ink2);font-size:13px;font-weight:600;display:flex;gap:6px;align-items:center}
+.kpi .vl{font-size:28px;font-weight:800;letter-spacing:-.6px;margin-top:4px}
+.kpi .ds{font-size:12.5px;color:var(--ink3)}
 
 /* gráficos */
 .chart{position:relative;width:100%}
 .chart svg{display:block;width:100%;overflow:visible}
-.tip{position:absolute;pointer-events:none;background:var(--side);color:#fff;border-radius:8px;padding:8px 10px;font-size:12px;box-shadow:0 6px 18px rgba(0,0,0,.25);white-space:nowrap;z-index:5;display:none}
-.tip b{display:block;margin-bottom:3px;color:var(--yel)}
-.tip .ln{display:flex;gap:8px;align-items:center;justify-content:space-between}
-.tip .ln i{width:10px;height:3px;border-radius:2px;display:inline-block;margin-right:5px}
-.ax{fill:var(--ink3);font-size:11px}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;border-radius:12px;padding:10px 12px;font-size:12.5px;box-shadow:var(--shadowLg);white-space:nowrap;z-index:70;display:none}
+[data-theme=dark] .tip{background:#2d2f52}
+.tip b{display:block;margin-bottom:4px;color:#a5b4fc}
+.tip .ln{display:flex;gap:12px;justify-content:space-between;align-items:center}
+.tip .ln i{width:10px;height:3px;border-radius:2px;display:inline-block;margin-right:6px}
+.ax{fill:var(--ink3);font-size:11px;font-family:var(--font)}
 .gl{stroke:var(--grid);stroke-width:1}
 .empty{padding:30px;text-align:center;color:var(--ink3)}
 
+/* dica amarela */
+.tipbox{display:flex;gap:12px;align-items:flex-start;background:var(--warnBg);border-radius:16px;padding:14px 16px;font-size:14px;margin-top:14px}
+.tipbox .em{font-size:20px}
+
+/* central de ajuda */
+.drawer-bg{position:fixed;inset:0;background:rgba(15,16,32,.45);backdrop-filter:blur(2px);z-index:80;display:none}
+.drawer{position:fixed;right:0;top:0;bottom:0;width:min(440px,100%);background:var(--card);z-index:81;transform:translateX(100%);transition:transform .25s ease;display:flex;flex-direction:column;box-shadow:var(--shadowLg)}
+.drawer.open{transform:none}
+.drawer header{background:var(--grad);color:#fff;padding:20px 22px}
+.drawer header h3{margin:0;font-size:20px}
+.drawer header p{margin:4px 0 0;opacity:.85;font-size:14px}
+.drawer .x{position:absolute;right:14px;top:14px;border:0;background:rgba(255,255,255,.2);color:#fff;width:34px;height:34px;border-radius:10px;font-size:18px}
+.dtabs{display:flex;gap:6px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.dtabs button{all:unset;cursor:pointer;padding:7px 12px;border-radius:999px;font-weight:700;font-size:13px;color:var(--ink2)}
+.dtabs button.on{background:var(--brandSoft);color:var(--brand)}
+.dbody{overflow:auto;padding:16px 20px 30px;flex:1}
+.step{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--grid)}
+.step .n{width:30px;height:30px;border-radius:10px;background:var(--brandSoft);color:var(--brand);font-weight:800;display:grid;place-items:center;flex:0 0 30px}
+.step b{display:block}
+.gl-item{padding:12px 0;border-bottom:1px solid var(--grid)}
+.gl-item b{color:var(--brand)}
+[data-theme=dark] .gl-item b,[data-theme=dark] .step .n{color:#a5b4fc}
+details{border-bottom:1px solid var(--grid);padding:12px 0}
+summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::after{content:"+";color:var(--brand);font-weight:800}
+details[open] summary::after{content:"–"}
+details p{margin:8px 0 0;color:var(--ink2)}
+.btn{border:0;border-radius:14px;padding:12px 18px;font-weight:700;background:var(--brand);color:#fff}
+.btn.ghost{background:var(--brandSoft);color:var(--brand)}
+#glBusca{width:100%;margin-bottom:6px}
+
+/* tour */
+.tour-hole{position:fixed;z-index:90;border-radius:18px;box-shadow:0 0 0 9999px rgba(15,16,32,.62);transition:all .3s ease;pointer-events:none}
+.tour-card{position:fixed;z-index:91;background:var(--card);color:var(--ink);border-radius:20px;padding:18px 20px;width:min(340px,calc(100vw - 24px));box-shadow:var(--shadowLg);transition:top .3s,left .3s}
+.tour-card h4{margin:0 0 6px;font-size:17px}
+.tour-card p{margin:0;color:var(--ink2);font-size:14px}
+.tour-card .ft{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:8px}
+.dots{display:flex;gap:5px}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--brand);width:18px;border-radius:999px}
+
+/* barra inferior (celular) */
+.bnav{display:none}
+
 /* modo TV */
-body.tv aside{display:none}
-body.tv main{padding:20px 30px}
-body.tv .filters,body.tv .notv{display:none!important}
-body.tv .rank{max-height:none}
-body.tv header.top h1{font-size:28px}
-.tvbar{display:none;position:fixed;left:0;right:0;bottom:0;height:5px;background:var(--grid)}
-.tvbar i{display:block;height:100%;background:var(--yel);width:0}
+body.tv .tabs,body.tv .tools,body.tv .bnav,body.tv .q,body.tv .notv{display:none!important}
+.tvbar{display:none;position:fixed;left:0;right:0;bottom:0;height:5px;background:var(--grid);z-index:50}
+.tvbar i{display:block;height:100%;background:var(--grad);width:0}
 body.tv .tvbar{display:block}
-.tvexit{display:none;position:fixed;top:12px;right:14px;z-index:9;background:var(--side);color:#fff;border:0;border-radius:8px;padding:7px 12px;cursor:pointer;opacity:.6}
-.tvexit:hover{opacity:1}
+.tvexit{display:none;position:fixed;top:14px;right:16px;z-index:60;border:0;border-radius:12px;padding:8px 14px;background:rgba(0,0,0,.35);color:#fff;font-weight:700}
 body.tv .tvexit{display:block}
 
-.menu-btn{display:none}
-@media (max-width:1100px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g32{grid-template-columns:1fr}.cmp{grid-template-columns:1fr}.simform{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:760px){
-  body{display:block}
-  aside{position:fixed;left:0;top:0;z-index:20;transform:translateX(-100%);transition:transform .2s}
-  aside.open{transform:none}
-  main{padding:14px}
-  .menu-btn{display:inline-block;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 10px;margin-right:8px}
-  .g4,.g2{grid-template-columns:1fr}
-  .row{grid-template-columns:26px minmax(110px,1fr) 70px;}
-  .row .bar{display:none}
-  .simform,.simform.sim2{grid-template-columns:1fr}
+@media (max-width:1020px){
+  .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g64,.g2{grid-template-columns:1fr}
+  .opts{grid-template-columns:1fr}
+  .tabs{display:none}
+  .bnav{display:flex;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));background:var(--card);border-radius:22px;box-shadow:var(--shadowLg);z-index:45;padding:6px;border:1px solid var(--line)}
+  .bnav button{all:unset;cursor:pointer;flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;border-radius:16px;font-size:11px;font-weight:700;color:var(--ink3)}
+  .bnav button svg{width:22px;height:22px}
+  .bnav button.on{color:var(--brand);background:var(--brandSoft)}
+  main{padding-bottom:110px}
+}
+@media (max-width:680px){
+  .wrap{padding:0 14px}
+  .big3,.g3,.g4{grid-template-columns:1fr}
+  .bigc .vl{font-size:30px}
+  .helpbtn span{display:none}
+  .helpbtn{padding:0 12px}
+  .rr{grid-template-columns:28px minmax(0,1fr) 80px}
+  .rr .hbar{display:none}
+  .card{padding:18px}
+  .hero{padding-bottom:86px}
 }
 </style>
 </head>
 <body>
-<aside id="side">
-  <div class="zebra"></div>
-  <div class="brand">
-    <svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><circle cx="26" cy="26" r="17" fill="none" stroke="#f2b705" stroke-width="7"/><path d="M38 38l16 16" stroke="#d7dadd" stroke-width="9" stroke-linecap="round"/></svg>
-    <div><b>Lupa dos Juros</b><small>Comparador de juros por banco</small></div>
-  </div>
-  <nav id="nav">
-    <button data-v="geral" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Visão geral</button>
-    <button data-v="ranking"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h10M4 12h14M4 18h6"/></svg>Ranking por modalidade</button>
-    <button data-v="simulador"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 19h2M12 19h2"/></svg>Simulador</button>
-    <button data-v="evolucao"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>Evolução</button>
-    <button data-v="banco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18"/></svg>Raio-X do banco</button>
-    <button data-v="tabela"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg>Tabela completa</button>
-    <button data-v="sobre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>Sobre os dados</button>
-  </nav>
-  <div class="sidefoot">
-    <button id="btnTv">▶ Modo TV</button>
-    <button id="btnTema">◐ Tema escuro</button>
-    <div id="sideData" class="small"></div>
-  </div>
-  <div class="zebra"></div>
-</aside>
-
-<main>
-  <header class="top">
-    <div>
-      <h1><button class="menu-btn" id="btnMenu" aria-label="Menu">☰</button><span id="titulo">Visão geral</span></h1>
-      <p id="subtitulo">Quanto cada banco cobra de juros, com dados oficiais do Banco Central</p>
+<div class="top">
+  <div class="wrap">
+    <div class="bar">
+      <a class="logo" href="#inicio"><span class="ic"><svg width="22" height="22" viewBox="0 0 64 64"><circle cx="28" cy="28" r="15" fill="none" stroke="#fff" stroke-width="7"/><path d="M40 40l14 14" stroke="#34d399" stroke-width="8" stroke-linecap="round"/></svg></span>Lupa dos Juros</a>
+      <nav class="tabs" id="tabs">
+        <button data-v="inicio" class="on">Início</button>
+        <button data-v="simulador">Simular</button>
+        <button data-v="ranking">Ranking</button>
+        <button data-v="banco">Meu banco</button>
+        <button data-v="evolucao">Histórico</button>
+        <button data-v="tabela">Tabela</button>
+      </nav>
+      <div class="tools">
+        <button class="helpbtn" id="btnAjuda" aria-label="Ajuda"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .8c0 1.8-2.5 2.2-2.5 3.8M12 17.2v.1"/></svg><span>Ajuda</span></button>
+        <div class="more">
+          <button class="ibtn" id="btnMais" aria-label="Mais opções"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
+          <div class="menu" id="menu">
+            <button data-a="tour">🧭 Fazer o tour de novo</button>
+            <button data-a="tema" id="mTema">🌙 Tema escuro</button>
+            <button data-a="tv">📺 Modo TV</button>
+            <button data-a="sobre">ℹ️ Sobre os dados</button>
+            <small id="mData"></small>
+          </div>
+        </div>
+      </div>
     </div>
-    <span class="pill tnum" id="pillData"><i></i>carregando…</span>
-  </header>
+    <div class="hero">
+      <h1 id="hTitulo">O mesmo empréstimo pode custar o dobro dependendo do banco.</h1>
+      <p id="hSub">Compare a taxa de juros de cada banco com dados oficiais do Banco Central e veja quanto você economiza.</p>
+      <span class="when tnum" id="hWhen"><i></i>carregando…</span>
+    </div>
+  </div>
+</div>
 
-  <!-- VISÃO GERAL -->
-  <section class="view on" id="v-geral">
-    <div class="grid g4" id="kpis"></div>
-    <div class="grid g32" style="margin-top:14px">
-      <div class="card">
-        <h2>Do mais barato ao mais caro — pessoa física</h2>
-        <p class="sub">Taxa ao ano: o banco mais barato, a mediana do mercado e o mais caro em cada modalidade</p>
-        <div id="faixas"></div>
-        <div class="legend"><span><i class="box" style="background:var(--good)"></i>Mais barato</span><span><i style="background:var(--ink)"></i>Mediana</span><span><i class="box" style="background:var(--bad)"></i>Mais caro</span><span>Escala logarítmica: cada linha vale 10× a anterior</span></div>
+<main class="wrap">
+  <!-- ================= INÍCIO ================= -->
+  <section class="view on" id="v-inicio">
+    <div class="card pick" id="tourPick">
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+        <h2>Qual crédito você precisa? <button class="q" data-h="modalidade">?</button></h2>
+        <div class="segs" id="iSeg"><button data-s="PF" class="on">Para mim</button><button data-s="PJ">Para minha empresa</button></div>
       </div>
-      <div class="card">
-        <h2>Destaques da semana</h2>
-        <p class="sub" id="destSub"></p>
-        <div id="destaques"></div>
+      <div class="chips" id="iChips"></div>
+    </div>
+
+    <div class="big3" id="tourBig">
+      <div class="bigc g"><div class="lb">💚 Mais barato <button class="q" data-h="barato">?</button></div><div class="vl tnum" id="b1v"></div><div class="bk" id="b1b"></div><div class="hint tnum" id="b1h"></div></div>
+      <div class="bigc m"><div class="lb">📊 O normal do mercado <button class="q" data-h="mediana">?</button></div><div class="vl tnum" id="b2v"></div><div class="bk" id="b2b"></div><div class="hint tnum" id="b2h"></div></div>
+      <div class="bigc r"><div class="lb">🔴 Mais caro <button class="q" data-h="caro">?</button></div><div class="vl tnum" id="b3v"></div><div class="bk" id="b3b"></div><div class="hint tnum" id="b3h"></div></div>
+    </div>
+
+    <div class="grid g64 mt">
+      <div class="card" id="tourSim">
+        <h2>Faça a conta rapidinho <button class="q" data-h="simulador">?</button></h2>
+        <p class="sub">Arraste para escolher o valor e o prazo</p>
+        <div class="slider"><div class="row1"><label for="iValor">Quanto você quer pegar?</label><output class="tnum" id="iValorO"></output></div><input type="range" id="iValor" min="1000" max="200000" step="1000" value="30000"></div>
+        <div class="slider"><div class="row1"><label for="iPrazo">Em quantas parcelas?</label><output class="tnum" id="iPrazoO"></output></div><input type="range" id="iPrazo" min="1" max="96" step="1" value="48"></div>
+        <div class="grid g2" style="gap:12px">
+          <div class="opt best" style="padding:14px"><h3>No banco mais barato</h3><div class="pm tnum" id="iPb" style="font-size:24px"></div><div class="small muted tnum" id="iTb"></div></div>
+          <div class="opt worst" style="padding:14px"><h3>No banco mais caro</h3><div class="pm tnum" id="iPw" style="font-size:24px"></div><div class="small muted tnum" id="iTw"></div></div>
+        </div>
+        <div class="save mt"><span class="em">💰</span><div><span class="muted small">Escolhendo bem, você deixa de pagar</span><b class="tnum" id="iSave"></b></div></div>
+        <button class="link" data-go="simulador">Simular com o meu banco →</button>
       </div>
+      <div class="card" id="tourTop">
+        <h2>Os 5 mais baratos <button class="q" data-h="top5">?</button></h2>
+        <p class="sub" id="iTopSub"></p>
+        <div class="blist" id="iTop"></div>
+        <button class="link" data-go="ranking">Ver todos os bancos →</button>
+      </div>
+    </div>
+
+    <div class="grid g3 mt">
+      <div class="card kpi"><div class="lb">🏦 Bancos e financeiras comparados</div><div class="vl tnum" id="k1"></div><div class="ds" id="k1d"></div></div>
+      <div class="card kpi"><div class="lb">📅 Os dados são da semana</div><div class="vl tnum" id="k2" style="font-size:22px"></div><div class="ds">Atualizado sozinho todo dia, direto do Banco Central</div></div>
+      <div class="card kpi"><div class="lb">📈 Em 2 anos, a taxa normal <span id="k3l"></span></div><div class="vl tnum" id="k3"></div><div class="chart" id="k3s" style="margin-top:6px"></div></div>
     </div>
   </section>
 
-  <!-- RANKING -->
-  <section class="view" id="v-ranking">
-    <div class="filters">
-      <div class="seg" id="rSeg"><button data-s="PF" class="on">Pessoa física</button><button data-s="PJ">Empresa</button></div>
-      <select id="rMod"></select>
-      <input type="text" id="rBusca" placeholder="Procurar banco…">
-      <label class="chk"><input type="checkbox" id="rGrandes"> Só bancos conhecidos</label>
-    </div>
-    <div class="grid g32">
-      <div class="card">
-        <h2 id="rTitulo"></h2>
-        <p class="sub" id="rSub"></p>
-        <div class="rank" id="rLista"></div>
-        <div class="legend"><span><i class="box" style="background:var(--s1)"></i>Taxa ao ano</span><span><i style="background:var(--ink2);width:2px;height:12px"></i>Mediana do mercado</span><span><span class="tag at" style="margin:0">atípica</span> menos de 1/5 da mediana: costuma ser linha especial ou pouca operação</span></div>
-      </div>
-      <div class="card">
-        <h2>Resumo da modalidade</h2>
-        <p class="sub">Semana mais recente</p>
-        <div id="rResumo"></div>
-        <h2 style="margin-top:18px">Últimos 24 meses</h2>
-        <p class="sub">Mediana do mercado, taxa ao ano</p>
-        <div class="chart" id="rSpark"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SIMULADOR -->
+  <!-- ================= SIMULADOR ================= -->
   <section class="view" id="v-simulador">
     <div class="card">
-      <h2>Quanto você paga de juros em cada banco?</h2>
-      <p class="sub">Parcelas fixas (tabela Price) usando a taxa média que cada banco cobrou na semana. Não inclui IOF, seguros e tarifas, então o custo final (CET) é um pouco maior.</p>
-      <div class="simform">
-        <label>Tipo de pessoa<select id="sSeg"><option value="PF">Pessoa física</option><option value="PJ">Empresa</option></select></label>
-        <label>Modalidade<select id="sMod"></select></label>
-        <label>Valor (R$)<input type="number" id="sValor" value="30000" min="100" step="100"></label>
-        <label>Prazo (meses)<input type="number" id="sPrazo" value="48" min="1" max="420"></label>
+      <h2>Simulador de parcelas <button class="q" data-h="simulador">?</button></h2>
+      <p class="sub">Escolha o tipo de crédito, o valor e o prazo. A gente calcula a parcela em todos os bancos.</p>
+      <div class="grid g4" style="gap:12px">
+        <label class="fld">Para quem?<select id="sSeg"><option value="PF">Para mim (pessoa física)</option><option value="PJ">Para minha empresa</option></select></label>
+        <label class="fld">Tipo de crédito<select id="sMod"></select></label>
+        <label class="fld">Valor (R$)<input type="number" id="sValor" value="30000" min="100" step="100" inputmode="numeric"></label>
+        <label class="fld">Parcelas (meses)<input type="number" id="sPrazo" value="48" min="1" max="420" inputmode="numeric"></label>
       </div>
-      <div class="simform sim2">
-        <label>Compare com o seu banco<select id="sBanco"></select></label>
-        <label class="chk" style="flex-direction:row;align-self:end;padding-bottom:10px"><input type="checkbox" id="sIgnora" checked> Ignorar taxas atípicas na escolha do mais barato</label>
+      <div class="grid g2 mt" style="gap:12px;align-items:end">
+        <label class="fld">Qual é o seu banco? <select id="sBanco"></select></label>
+        <label class="chk"><input type="checkbox" id="sIgnora" checked> Ignorar taxas fora do normal <button class="q" data-h="atipica" type="button">?</button></label>
       </div>
-      <div class="cmp" id="sCmp"></div>
-      <div class="callout tnum" id="sCall"></div>
+      <div class="opts mt" id="sCmp"></div>
+      <div class="save mt" id="sCall"></div>
+      <div class="tipbox"><span class="em">💡</span><div>Essa conta usa a <b>taxa média</b> que cada banco cobrou. Na hora de fechar, peça sempre o <b>CET</b> (Custo Efetivo Total), que inclui IOF, seguros e tarifas. <button class="q" data-h="cet" type="button">?</button></div></div>
     </div>
-    <div class="card" style="margin-top:14px">
+    <div class="card mt">
       <h2>Parcela em todos os bancos</h2>
       <p class="sub" id="sListaSub"></p>
       <div class="rank" id="sLista"></div>
     </div>
   </section>
 
-  <!-- EVOLUÇÃO -->
-  <section class="view" id="v-evolucao">
-    <div class="filters">
-      <div class="seg" id="eSeg"><button data-s="PF" class="on">Pessoa física</button><button data-s="PJ">Empresa</button></div>
-      <select id="eMod"></select>
-      <select id="eB1"></select><select id="eB2"></select><select id="eB3"></select>
-    </div>
+  <!-- ================= RANKING ================= -->
+  <section class="view" id="v-ranking">
     <div class="card">
-      <h2 id="eTitulo"></h2>
-      <p class="sub">Taxa ao ano em uma semana de cada mês. A faixa cinza vai do banco mais barato ao mais caro; passe o mouse para ver os valores.</p>
-      <div class="chart" id="eChart"></div>
-      <div class="legend" id="eLeg"></div>
-    </div>
-    <div class="card" style="margin-top:14px" id="eSelicCard">
-      <h2>Spread: quanto o mercado cobra acima da Selic</h2>
-      <p class="sub">Mediana da modalidade menos a meta Selic, em pontos percentuais</p>
-      <div class="chart" id="eSelic"></div>
+      <div class="filters">
+        <div class="segs" id="rSeg" style="margin:0"><button data-s="PF" class="on">Para mim</button><button data-s="PJ">Para empresa</button></div>
+        <select id="rMod"></select>
+        <input type="text" id="rBusca" placeholder="🔍 Procurar banco…">
+        <label class="chk"><input type="checkbox" id="rGrandes"> Só bancos conhecidos</label>
+      </div>
+      <div class="grid g64">
+        <div>
+          <h2 id="rTitulo"></h2>
+          <p class="sub" id="rSub"></p>
+          <div class="rank" id="rLista"></div>
+          <div class="legend"><span><i class="box" style="background:var(--brand)"></i>Juros por ano</span><span><i style="background:var(--ink);width:2px;height:12px"></i>O normal do mercado (mediana)</span><span><span class="tag at" style="margin:0">fora do normal</span> <button class="q" data-h="atipica">?</button></span></div>
+        </div>
+        <div>
+          <div class="card" style="background:var(--card2);box-shadow:none">
+            <h2>Resumo <button class="q" data-h="resumo">?</button></h2>
+            <div id="rResumo" style="margin-top:8px"></div>
+          </div>
+          <div class="card mt" style="background:var(--card2);box-shadow:none">
+            <h2>Últimos 2 anos <button class="q" data-h="historico">?</button></h2>
+            <p class="sub">Taxa normal do mercado (mediana), por ano</p>
+            <div class="chart" id="rSpark"></div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- RAIO-X DO BANCO -->
+  <!-- ================= MEU BANCO ================= -->
   <section class="view" id="v-banco">
-    <div class="filters">
-      <select id="bBanco" style="min-width:280px"></select>
+    <div class="card">
+      <h2>Raio-X do seu banco <button class="q" data-h="raiox">?</button></h2>
+      <p class="sub">Veja em que tipo de crédito o seu banco é barato e em qual é caro</p>
+      <select id="bBanco" style="min-width:300px;max-width:100%"></select>
     </div>
-    <div class="grid g4" id="bKpis"></div>
-    <div class="card" style="margin-top:14px">
+    <div class="grid g4 mt" id="bKpis"></div>
+    <div class="card mt">
       <h2 id="bTitulo"></h2>
-      <p class="sub">Posição do banco em cada modalidade (1º = mais barato) e diferença para a mediana do mercado</p>
+      <p class="sub">Posição do banco em cada tipo de crédito (1º = mais barato) e diferença para o normal do mercado</p>
       <div class="tblwrap"><table class="tbl tnum" id="bTabela"></table></div>
     </div>
   </section>
 
-  <!-- TABELA -->
-  <section class="view" id="v-tabela">
-    <div class="filters">
-      <div class="seg" id="tSeg"><button data-s="" class="on">Todos</button><button data-s="PF">Pessoa física</button><button data-s="PJ">Empresa</button></div>
-      <select id="tMod"></select>
-      <input type="text" id="tBusca" placeholder="Procurar banco…">
-      <button class="pill" id="tCsv" style="cursor:pointer">⬇ Baixar CSV</button>
-      <span class="muted small" id="tCount"></span>
+  <!-- ================= HISTÓRICO ================= -->
+  <section class="view" id="v-evolucao">
+    <div class="card">
+      <div class="filters">
+        <div class="segs" id="eSeg" style="margin:0"><button data-s="PF" class="on">Para mim</button><button data-s="PJ">Para empresa</button></div>
+        <select id="eMod"></select>
+        <select id="eB1"></select><select id="eB2"></select><select id="eB3"></select>
+      </div>
+      <h2 id="eTitulo"></h2>
+      <p class="sub">Juros por ano em uma semana de cada mês. A faixa clara vai do banco mais barato ao mais caro. Passe o mouse ou toque no gráfico para ver os valores. <button class="q" data-h="historico">?</button></p>
+      <div class="chart" id="eChart"></div>
+      <div class="legend" id="eLeg"></div>
     </div>
-    <div class="card"><div class="tblwrap" style="max-height:72vh"><table class="tbl tnum" id="tTabela"></table></div></div>
+    <div class="card mt" id="eSelicCard">
+      <h2>Quanto os bancos cobram acima da Selic <button class="q" data-h="spread">?</button></h2>
+      <p class="sub">A Selic é o juro básico do país. A diferença é o "spread", o quanto o banco cobra além dela.</p>
+      <div class="chart" id="eSelic"></div>
+      <div class="legend"><span><i style="background:var(--s1)"></i>Spread (normal do mercado − Selic)</span><span><i style="background:var(--s2)"></i>Selic</span></div>
+    </div>
   </section>
 
-  <!-- SOBRE -->
+  <!-- ================= TABELA ================= -->
+  <section class="view" id="v-tabela">
+    <div class="card">
+      <div class="filters">
+        <div class="segs" id="tSeg" style="margin:0"><button data-s="" class="on">Todos</button><button data-s="PF">Para mim</button><button data-s="PJ">Para empresa</button></div>
+        <select id="tMod"></select>
+        <input type="text" id="tBusca" placeholder="🔍 Procurar banco…">
+        <button class="btn ghost" id="tCsv">⬇ Baixar planilha (CSV)</button>
+        <span class="muted small" id="tCount"></span>
+      </div>
+      <div class="tblwrap" style="max-height:72vh"><table class="tbl tnum" id="tTabela"></table></div>
+    </div>
+  </section>
+
+  <!-- ================= SOBRE ================= -->
   <section class="view" id="v-sobre">
     <div class="grid g2">
       <div class="card">
         <h2>De onde vêm os números</h2>
-        <p>Todos os dados são do <b>Banco Central do Brasil</b>, pela API pública <b>Olinda</b> (serviço <code>taxaJuros</code>, versão 2). Os bancos são obrigados a informar ao BC as taxas médias das operações que fizeram.</p>
+        <p>Todos os dados são do <b>Banco Central do Brasil</b>, pela API pública <b>Olinda</b> (serviço <code>taxaJuros</code>, versão 2). Os bancos são obrigados a informar ao BC a taxa média das operações que fizeram.</p>
         <ul>
-          <li><b>Modalidades do dia a dia</b> (cartão, cheque especial, consignado, veículo, capital de giro…): média dos <b>5 dias úteis</b> mais recentes, ponderada pelo valor das operações.</li>
-          <li><b>Financiamento imobiliário</b>: média <b>mensal</b> (o BC divulga só por mês).</li>
-          <li><b>Selic</b>: meta Selic (série 432 do SGS/BC), quando disponível.</li>
+          <li><b>Cartão, cheque especial, consignado, veículo, capital de giro…</b>: média dos <b>5 dias úteis</b> mais recentes.</li>
+          <li><b>Financiamento da casa própria</b>: média do <b>mês</b> (o BC divulga só por mês).</li>
+          <li><b>Selic</b>: meta Selic (série 432 do Banco Central).</li>
         </ul>
-        <p>O painel se atualiza sozinho todo dia, por um robô (GitHub Actions) que roda um script em Python.</p>
+        <p>Um robô (GitHub Actions) busca os dados novos todo dia, usando um script em Python.</p>
       </div>
       <div class="card">
         <h2>Como ler com cuidado</h2>
         <ul>
-          <li>A taxa é uma <b>média</b> do que o banco cobrou. A sua pode ser maior ou menor, dependendo do seu perfil.</li>
-          <li>A taxa não inclui IOF, seguros e tarifas. Para comparar a proposta real, peça sempre o <b>CET</b> (Custo Efetivo Total).</li>
-          <li>Taxas marcadas como <span class="tag at" style="margin:0">atípica</span> ficam muito abaixo da mediana. Normalmente são linhas especiais, promoções ou pouquíssimas operações.</li>
-          <li>Linhas <b>pós-fixadas</b> mostram só a parte prefixada da taxa, cobrada além do indexador (CDI, TR, IPCA ou câmbio).</li>
-          <li>Taxas zeradas foram descartadas.</li>
+          <li>A taxa é a <b>média</b> do que o banco cobrou. A sua pode ser maior ou menor, dependendo do seu perfil.</li>
+          <li>A taxa não inclui IOF, seguros e tarifas. Para comparar propostas reais, use o <b>CET</b>.</li>
+          <li>Taxas <span class="tag at" style="margin:0">fora do normal</span> ficam muito abaixo das outras. Normalmente são linhas especiais, promoções ou pouquíssimas operações.</li>
+          <li>Linhas <b>pós-fixadas</b> mostram só a parte fixa da taxa, cobrada além do índice (CDI, TR, IPCA ou dólar).</li>
         </ul>
-        <p class="muted small">Projeto de portfólio de Marcelo José Gomes Parreira · Python, pandas, HTML/JS · <a href="https://github.com/jmarcelogomesparreira-ship-it" target="_blank" rel="noopener">GitHub</a></p>
+        <p class="muted small">Projeto de portfólio de Marcelo José Gomes Parreira · Python, HTML, CSS e JavaScript · <a href="https://github.com/jmarcelogomesparreira-ship-it" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/marcelo-jos%C3%A9-gomes-parreira-101b352ab" target="_blank" rel="noopener">LinkedIn</a></p>
       </div>
     </div>
   </section>
 </main>
 
+<!-- barra inferior do celular -->
+<nav class="bnav" id="bnav">
+  <button data-v="inicio" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Início</button>
+  <button data-v="simulador"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M8 6h8M8 11h1M12 11h1M16 11h0M8 15h1M12 15h1M8 18h1M12 18h1"/></svg>Simular</button>
+  <button data-v="ranking"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Ranking</button>
+  <button data-v="banco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg>Meu banco</button>
+  <button data-v="evolucao"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/></svg>Histórico</button>
+</nav>
+
+<!-- central de ajuda -->
+<div class="drawer-bg" id="dBg"></div>
+<aside class="drawer" id="drawer" aria-label="Central de ajuda">
+  <header><h3>Central de ajuda</h3><p>Tudo explicado de um jeito simples</p><button class="x" id="dX" aria-label="Fechar">✕</button></header>
+  <div class="dtabs" id="dTabs"><button data-t="como" class="on">Como usar</button><button data-t="glossario">Glossário</button><button data-t="faq">Dúvidas</button></div>
+  <div class="dbody" id="dBody"></div>
+</aside>
+
+<div class="pop" id="pop"></div>
 <div class="tip" id="tip"></div>
 <div class="tvbar"><i id="tvProg"></i></div>
 <button class="tvexit" id="tvExit">Sair do modo TV ✕</button>
@@ -347,7 +539,7 @@ body.tv .tvexit{display:block}
 <script>
 (function(){
 "use strict";
-const D = window.DADOS;
+const D=window.DADOS;
 if(!D){document.querySelector('main').innerHTML='<div class="card empty">Não encontrei o arquivo <b>dados.js</b>. Rode <code>python coleta.py</code> para gerá-lo.</div>';return;}
 
 /* ---------- utilitários ---------- */
@@ -355,377 +547,454 @@ const $=s=>document.querySelector(s);
 const el=(t,a={},h='')=>{const e=document.createElement(t);for(const k in a)e.setAttribute(k,a[k]);e.innerHTML=h;return e;};
 const nf=(v,d=2)=>v==null||isNaN(v)?'—':v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
 const pct=(v,d=2)=>v==null?'—':nf(v,d)+'%';
+const pctA=v=>pct(v,v>=100?0:1);
 const brl=v=>v==null||!isFinite(v)?'—':v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:v>=1000?0:2});
 const dt=s=>{const [y,m,d]=s.split('-');return d+'/'+m+'/'+y;};
+const dtc=s=>{const [y,m,d]=s.split('-');return d+'/'+m;};
 const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
 const mesAno=s=>{const [y,m]=s.split('-');return MES[+m-1]+'/'+y.slice(2);};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const median=a=>{const s=[...a].sort((x,y)=>x-y),n=s.length;return n?(n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2):null;};
-const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const pmt=(pv,iMes,n)=>{const i=iMes/100;return i===0?pv/n:pv*i/(1-Math.pow(1+i,-n));};
 
-const B=D.bancos, M=D.modalidades.filter(m=>m.ativa!==false);
-const A=D.atual, H=D.hist;
+const B=D.bancos,M=D.modalidades.filter(m=>m.ativa!==false),A=D.atual,H=D.hist,hoje=D.periodo;
 const GRANDES=[/^Banco do Brasil$/,/^Caixa Econ/,/^Itaú Unibanco$/,/^Banco Bradesco$/,/^Banco Santander/,/^Nu Financeira$/,/^Nubank/,/^Banco Inter$/,/^Banco C6$/,/^Banco BTG/,/^Banco Sicoob$/,/Sicredi/,/^Banco PAN$/,/^Banco BV$/,/^Banco Votorantim$/,/^Banco Safra$/,/^Mercado Crédito$/,/^Picpay/,/^Banco Original$/,/^Banrisul$/,/^Banco Mercantil do Brasil$/,/^Banco Daycoval$/,/^Banco Agibank$/,/^Banco BMG$/];
 const grande=i=>GRANDES.some(r=>r.test(B[i].n));
 const modsSeg=s=>M.filter(m=>m.seg===s);
-const taxas=m=>A[m.id].taxas; // [banco, mes, ano, atipica]
+const taxas=m=>A[m.id].taxas; // [banco, %mês, %ano, atípica]
 const medAno=m=>median(taxas(m).map(t=>t[2]));
-const hoje=D.periodo;
-
-/* ---------- tooltip ---------- */
-const tip=$('#tip');
-function showTip(html,x,y){tip.innerHTML=html;tip.style.display='block';const w=tip.offsetWidth,h=tip.offsetHeight;let L=x+14,T=y-h-10;if(L+w>innerWidth-8)L=x-w-14;if(T<8)T=y+16;tip.style.left=(L+scrollX)+'px';tip.style.top=(T+scrollY)+'px';}
-const hideTip=()=>tip.style.display='none';
-document.addEventListener('scroll',hideTip,true);
-
-/* ---------- selects ---------- */
-function fillMods(sel,seg,keep){
-  const v=keep??sel.value;sel.innerHTML='';
-  modsSeg(seg).forEach(m=>sel.append(new Option(m.curto,m.id)));
-  if([...sel.options].some(o=>o.value==v))sel.value=v;
-}
-function segCtl(id,cb){
-  const box=$(id);box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;box.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));cb(b.dataset.s);});
-  return ()=>box.querySelector('.on').dataset.s;
-}
+const medMes=m=>median(taxas(m).map(t=>t[1]));
 const findMod=(seg,re)=>(modsSeg(seg).find(m=>re.test(m.curto))||modsSeg(seg)[0]).id;
+const modById=id=>M.find(m=>m.id==id);
 
-/* ---------- gráficos SVG ---------- */
-function sparkline(vals,w=220,h=38){
-  const v=vals.filter(x=>x!=null);if(v.length<2)return '';
-  const mn=Math.min(...v),mx=Math.max(...v),r=mx-mn||1;
-  const pts=vals.map((y,i)=>[i/(vals.length-1)*w,h-3-(y-mn)/r*(h-6)]);
-  const d=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+','+p[1].toFixed(1)).join('');
-  const last=pts[pts.length-1];
-  return `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="none" stroke="var(--s1)" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/><circle cx="${last[0]}" cy="${last[1]}" r="3.5" fill="var(--s1)" stroke="var(--card)" stroke-width="2"/></svg>`;
-}
+/* nomes e ícones amigáveis */
+const AMIGO=[
+  [/veículo/,'🚗','Carro ou moto','Financiamento de veículo'],
+  [/rotativo/,'💳','Cartão (rotativo)','Quando não paga a fatura toda'],
+  [/parcelado/,'🧾','Cartão parcelado','Parcelar a fatura'],
+  [/Cheque especial/,'🏦','Cheque especial','Limite da conta'],
+  [/^Crédito pessoal$/,'💵','Empréstimo pessoal','Sem desconto em folha'],
+  [/INSS/,'👵','Consignado INSS','Aposentados e pensionistas'],
+  [/CLT/,'👷','Consignado CLT','Desconto no salário'],
+  [/servidor/,'🏛️','Consignado servidor','Funcionário público'],
+  [/outros bens/,'🛋️','Outros bens','Móveis, eletrônicos…'],
+  [/Imobiliário regulado \(TR\)/,'🏠','Casa própria','Financiamento imobiliário'],
+  [/Imobiliário/,'🏠',null,'Financiamento imobiliário'],
+  [/Desconto de cheques/,'📝','Desconto de cheques','Antecipar cheques'],
+  [/giro até 1 ano$/,'⚙️','Capital de giro','Até 1 ano'],
+  [/giro acima de 1 ano$/,'🏗️','Capital de giro longo','Acima de 1 ano'],
+  [/giro/,'⚙️',null,'Juros pós-fixados'],
+  [/Conta garantida/,'🛡️',null,'Limite da empresa'],
+  [/duplicatas/,'📄','Desconto de duplicatas','Antecipar boletos'],
+  [/recebíveis/,'💳','Antecipar cartão','Vendas no cartão'],
+  [/Vendor/,'🤝','Vendor','Financiar o cliente'],
+  [/ACC/,'💱','ACC (câmbio)','Para exportadores'],
+];
+const amigo=m=>{const a=AMIGO.find(x=>x[0].test(m.curto))||[null,'💰',null,''];return {em:a[1],nome:a[2]||m.curto,ds:a[3]};};
+const CORES=['#4f46e5','#0ea5e9','#10b981','#f59e0b','#ec4899','#8b5cf6','#14b8a6','#f97316','#64748b','#e11d48'];
+const avatar=i=>{const n=B[i].n.replace(/^(Banco|Bco)\s+(do |da |de )?/i,'');const ini=n.split(/\s+/).filter(w=>w.length>1&&!/^(do|da|de|dos|das)$/i.test(w)).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'?';let h=0;for(const c of B[i].n)h=(h*31+c.charCodeAt(0))>>>0;return `<span class="av" style="background:${CORES[h%CORES.length]}">${esc(ini)}</span>`;};
+const porCem=iMes=>`R$ ${nf(iMes,2)} de juros por mês a cada R$ 100`;
 
-/* gráfico de linhas com crosshair e tooltip
-   series: [{nome, cor, vals, dash}], band:{min,max}, labels: [...] */
-function lineChart(box,{labels,series,band,fmt=v=>pct(v),height=320,zero=false}){
+/* ---------- ajuda: explicações dos botões "?" ---------- */
+const HELP={
+  modalidade:['Tipo de crédito','Cada tipo de empréstimo tem juros bem diferentes. Toque no que você precisa e o painel inteiro se ajusta. "Para mim" é pessoa física; "Para minha empresa" é CNPJ.'],
+  barato:['Mais barato','É a instituição que cobrou o menor juro médio nesse tipo de crédito na semana. Taxas fora do normal (muito baixas, de poucas operações) ficam de fora.'],
+  mediana:['O normal do mercado','É a mediana: metade dos bancos cobra menos que isso e metade cobra mais. Serve para saber se uma proposta está cara ou barata.'],
+  caro:['Mais caro','É a instituição que cobrou o maior juro médio nesse tipo de crédito na semana.'],
+  simulador:['Como a conta é feita','Usamos parcelas fixas (tabela Price), o mesmo jeito que os bancos calculam a maioria dos empréstimos. A conta usa a taxa média do banco, sem IOF, seguros e tarifas.'],
+  top5:['Os 5 mais baratos','As instituições com os menores juros nesse tipo de crédito. As taxas fora do normal ficam de fora desta lista.'],
+  atipica:['Taxa fora do normal','Quando um banco aparece com juros menores que 1/5 do normal do mercado, marcamos como "fora do normal". Costuma ser uma linha especial, uma promoção ou pouquíssimas operações, então é difícil conseguir essa taxa na prática.'],
+  cet:['CET — Custo Efetivo Total','É o custo de verdade do empréstimo: juros + IOF + seguros + tarifas. Todo banco é obrigado a informar o CET antes de você assinar. Compare sempre pelo CET.'],
+  resumo:['Resumo','Mostra o banco mais barato, o normal do mercado, o mais caro e quantas vezes o mais caro cobra a mais que o mais barato.'],
+  historico:['Histórico','Mostra como os juros mudaram nos últimos 2 anos. Se a linha sobe, o crédito ficou mais caro; se desce, ficou mais barato.'],
+  raiox:['Raio-X do banco','Escolha um banco para ver todos os tipos de crédito em que ele aparece, a posição dele no ranking e se ele cobra mais ou menos que o normal do mercado.'],
+  spread:['Spread','É a diferença entre o juro que o banco cobra e a Selic (o juro básico da economia). Spread alto quer dizer que o banco cobra bem mais do que custa o dinheiro para ele.'],
+};
+const pop=$('#pop');let popFor=null;
+document.addEventListener('click',e=>{
+  const q=e.target.closest('.q');
+  if(q){e.preventDefault();e.stopPropagation();const h=HELP[q.dataset.h];if(!h)return;
+    if(popFor===q&&pop.style.display==='block'){pop.style.display='none';popFor=null;return;}
+    popFor=q;pop.innerHTML=`<button class="x" aria-label="Fechar">✕</button><b>${h[0]}</b>${h[1]}`;pop.style.display='block';
+    const r=q.getBoundingClientRect(),w=pop.offsetWidth,hh=pop.offsetHeight;
+    let L=r.left+scrollX-w/2+11;L=Math.max(10+scrollX,Math.min(L,scrollX+innerWidth-w-10));
+    let T=r.bottom+scrollY+8;if(r.bottom+hh+16>innerHeight)T=r.top+scrollY-hh-8;
+    pop.style.left=L+'px';pop.style.top=T+'px';return;}
+  if(!e.target.closest('.pop')||e.target.closest('.pop .x')){pop.style.display='none';popFor=null;}
+  if(!e.target.closest('.more'))$('#menu').classList.remove('open');
+});
+
+/* ---------- tooltip dos gráficos ---------- */
+const tip=$('#tip');
+function showTip(html,x,y){tip.innerHTML=html;tip.style.display='block';const w=tip.offsetWidth,h=tip.offsetHeight;let L=x+14,T=y-h-12;if(L+w>innerWidth-8)L=x-w-14;if(T<8)T=y+16;tip.style.left=(L+scrollX)+'px';tip.style.top=(T+scrollY)+'px';}
+const hideTip=()=>tip.style.display='none';
+addEventListener('scroll',()=>{hideTip();},{passive:true});
+
+/* ---------- gráfico de linhas ---------- */
+function niceStep(x){const p=Math.pow(10,Math.floor(Math.log10(x)));const f=x/p;return (f<1.5?1:f<3?2:f<7?5:10)*p;}
+function lineChart(box,{labels,series,band,fmt=v=>pct(v),height=320,zero=false,compact=false}){
   box.innerHTML='';
-  const W=Math.max(box.clientWidth,320),Hh=height,pl=52,pr=16,pt=12,pb=30;
+  const W=Math.max(box.clientWidth,260),Hh=height,pl=compact?40:52,pr=14,pt=10,pb=compact?24:30;
   const all=[];series.forEach(s=>s.vals.forEach(v=>v!=null&&all.push(v)));if(band){band.min.forEach(v=>v!=null&&all.push(v));band.max.forEach(v=>v!=null&&all.push(v));}
   if(!all.length){box.innerHTML='<div class="empty">Sem dados para esta seleção</div>';return;}
   let mn=Math.min(...all),mx=Math.max(...all);if(zero)mn=Math.min(0,mn);
   const pad=(mx-mn)*.08||1;mn=zero?mn:Math.max(0,mn-pad);mx+=pad;
-  const step=niceStep((mx-mn)/5);mn=Math.floor(mn/step)*step;mx=Math.ceil(mx/step)*step;
+  const step=niceStep((mx-mn)/(compact?3:5));mn=Math.floor(mn/step)*step;mx=Math.ceil(mx/step)*step;
   const n=labels.length,X=i=>pl+(n<2?0:i/(n-1))*(W-pl-pr),Y=v=>pt+(1-(v-mn)/(mx-mn))*(Hh-pt-pb);
   let g='';
-  for(let v=mn;v<=mx+1e-9;v+=step){g+=`<line class="gl" x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}"/><text class="ax" x="${pl-8}" y="${Y(v)+4}" text-anchor="end">${nf(v,step<1?1:0)}%</text>`;}
-  const every=Math.ceil(n/8);
-  labels.forEach((l,i)=>{if((i%every===0&&(n-1-i>=every*.6||i===n-1))||i===n-1)g+=`<text class="ax" x="${X(i)}" y="${Hh-8}" text-anchor="middle">${esc(l)}</text>`;});
-  if(band){
-    let up='',dn='';band.max.forEach((v,i)=>{if(v!=null)up+=(up?'L':'M')+X(i)+','+Y(v);});
-    for(let i=n-1;i>=0;i--){const v=band.min[i];if(v!=null)dn+='L'+X(i)+','+Y(v);}
-    g+=`<path d="${up}${dn}Z" fill="var(--band)"/>`;
-  }
+  for(let v=mn;v<=mx+1e-9;v+=step)g+=`<line class="gl" x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}"/><text class="ax" x="${pl-8}" y="${Y(v)+4}" text-anchor="end">${nf(v,step<1?1:0)}%</text>`;
+  const every=Math.ceil(n/(compact?4:8));
+  labels.forEach((l,i)=>{if((i%every===0&&n-1-i>=every*.6)||i===n-1)g+=`<text class="ax" x="${X(i)}" y="${Hh-6}" text-anchor="${i===n-1?'end':'middle'}">${esc(l)}</text>`;});
+  if(band){let up='',dn='';band.max.forEach((v,i)=>{if(v!=null)up+=(up?'L':'M')+X(i)+','+Y(v);});for(let i=n-1;i>=0;i--){const v=band.min[i];if(v!=null)dn+='L'+X(i)+','+Y(v);}g+=`<path d="${up}${dn}Z" fill="var(--band)"/>`;}
   series.forEach(s=>{
     let d='',pen=false;s.vals.forEach((v,i)=>{if(v==null){pen=false;return;}d+=(pen?'L':'M')+X(i).toFixed(1)+','+Y(v).toFixed(1);pen=true;});
-    g+=`<path d="${d}" fill="none" stroke="${s.cor}" stroke-width="2" ${s.dash?'stroke-dasharray="5 4"':''} stroke-linejoin="round" stroke-linecap="round"/>`;
-    const li=s.vals.length-1-[...s.vals].reverse().findIndex(v=>v!=null);
-    if(li<s.vals.length&&s.vals[li]!=null)g+=`<circle cx="${X(li)}" cy="${Y(s.vals[li])}" r="4" fill="${s.cor}" stroke="var(--card)" stroke-width="2"/>`;
+    if(s.fill){const f=s.vals.map((v,i)=>v==null?null:[X(i),Y(v)]).filter(Boolean);if(f.length)g+=`<path d="M${f[0][0]},${Hh-pb}L${f.map(p=>p.join(',')).join('L')}L${f[f.length-1][0]},${Hh-pb}Z" fill="${s.cor}" opacity=".10"/>`;}
+    g+=`<path d="${d}" fill="none" stroke="${s.cor}" stroke-width="2.4" ${s.dash?'stroke-dasharray="5 4"':''} stroke-linejoin="round" stroke-linecap="round"/>`;
+    let li=-1;for(let i=s.vals.length-1;i>=0;i--)if(s.vals[i]!=null){li=i;break;}
+    if(li>=0)g+=`<circle cx="${X(li)}" cy="${Y(s.vals[li])}" r="4.5" fill="${s.cor}" stroke="var(--card)" stroke-width="2"/>`;
   });
   if(zero&&mn<0)g+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--ink3)"/>`;
-  g+=`<line id="xh" x1="0" x2="0" y1="${pt}" y2="${Hh-pb}" stroke="var(--ink3)" stroke-dasharray="3 3" style="display:none"/><g id="dots"></g><rect x="${pl}" y="${pt}" width="${W-pl-pr}" height="${Hh-pt-pb}" fill="transparent" id="hit"/>`;
+  g+=`<line class="xh" x1="0" x2="0" y1="${pt}" y2="${Hh-pb}" stroke="var(--ink3)" stroke-dasharray="3 3" style="display:none"/><g class="dots"></g><rect x="${pl}" y="${pt}" width="${W-pl-pr}" height="${Hh-pt-pb}" fill="transparent" class="hit"/>`;
   box.innerHTML=`<svg viewBox="0 0 ${W} ${Hh}" height="${Hh}">${g}</svg>`;
-  const svg=box.querySelector('svg'),xh=svg.querySelector('#xh'),dots=svg.querySelector('#dots');
+  const svg=box.querySelector('svg'),xh=svg.querySelector('.xh'),dots=svg.querySelector('.dots');
   function at(ev){
-    const r=svg.getBoundingClientRect(),cx=(ev.touches?ev.touches[0].clientX:ev.clientX)-r.left,cy=(ev.touches?ev.touches[0].clientY:ev.clientY)-r.top;
+    const r=svg.getBoundingClientRect(),p=ev.touches?ev.touches[0]:ev,cx=p.clientX-r.left,cy=p.clientY-r.top;
     const i=Math.max(0,Math.min(n-1,Math.round((cx*W/r.width-pl)/(W-pl-pr)*(n-1))));
     xh.setAttribute('x1',X(i));xh.setAttribute('x2',X(i));xh.style.display='';
     let html=`<b>${esc(labels[i])}</b>`,dd='';
-    series.forEach(s=>{const v=s.vals[i];if(v==null)return;html+=`<div class="ln"><span><i style="background:${s.cor}"></i>${esc(s.nome)}</span><span class="tnum">${fmt(v)}</span></div>`;dd+=`<circle cx="${X(i)}" cy="${Y(v)}" r="5" fill="${s.cor}" stroke="var(--card)" stroke-width="2"/>`;});
-    if(band&&band.min[i]!=null)html+=`<div class="ln"><span>Faixa do mercado</span><span class="tnum">${fmt(band.min[i])} a ${fmt(band.max[i])}</span></div>`;
+    series.forEach(s=>{const v=s.vals[i];if(v==null)return;html+=`<div class="ln"><span><i style="background:${s.cor}"></i>${esc(s.nome)}</span><span class="tnum">${fmt(v)}</span></div>`;dd+=`<circle cx="${X(i)}" cy="${Y(v)}" r="5.5" fill="${s.cor}" stroke="var(--card)" stroke-width="2"/>`;});
+    if(band&&band.min[i]!=null)html+=`<div class="ln"><span>Do mais barato ao mais caro</span><span class="tnum">${fmt(band.min[i])} a ${fmt(band.maxReal?band.maxReal[i]:band.max[i])}</span></div>`;
     dots.innerHTML=dd;showTip(html,r.left+X(i)*r.width/W,r.top+cy);
   }
-  const hit=svg.querySelector('#hit');
+  const hit=svg.querySelector('.hit');
   hit.addEventListener('mousemove',at);hit.addEventListener('touchstart',at,{passive:true});hit.addEventListener('touchmove',at,{passive:true});
   hit.addEventListener('mouseleave',()=>{xh.style.display='none';dots.innerHTML='';hideTip();});
 }
-function niceStep(x){const p=Math.pow(10,Math.floor(Math.log10(x)));const f=x/p;return (f<1.5?1:f<3?2:f<7?5:10)*p;}
 
 /* ---------- navegação ---------- */
-const TITULOS={geral:['Visão geral','Quanto cada banco cobra de juros, com dados oficiais do Banco Central'],ranking:['Ranking por modalidade','Do banco mais barato ao mais caro'],simulador:['Simulador','Quanto você paga de juros em cada banco'],evolucao:['Evolução','Como as taxas mudaram nos últimos 24 meses'],banco:['Raio-X do banco','Onde o seu banco é barato e onde é caro'],tabela:['Tabela completa','Todas as taxas da semana, com filtro e download'],sobre:['Sobre os dados','Fonte, metodologia e cuidados']};
-let atual='geral';
-function ir(v){
-  atual=v;document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+const HERO={
+  inicio:['O mesmo empréstimo pode custar o dobro dependendo do banco.','Compare a taxa de juros de cada banco com dados oficiais do Banco Central e veja quanto você economiza.'],
+  simulador:['Quanto vai ficar a sua parcela?','Escolha o crédito, o valor e o prazo. A gente faz a conta em todos os bancos.'],
+  ranking:['Do banco mais barato ao mais caro.','Todos os bancos e financeiras, em ordem de juros, para cada tipo de crédito.'],
+  banco:['O seu banco é caro ou barato?','Veja onde o seu banco ganha e onde ele perde para o resto do mercado.'],
+  evolucao:['Os juros subiram ou caíram?','Acompanhe os últimos 2 anos e compare até 3 bancos.'],
+  tabela:['Todos os números, sem enfeite.','Filtre, ordene e baixe a planilha com todas as taxas da semana.'],
+  sobre:['Como este painel funciona.','Fonte dos dados, metodologia e cuidados na hora de comparar.'],
+};
+let atual='inicio';
+function ir(v,scroll=true){
+  atual=v;document.querySelectorAll('#tabs button,#bnav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
-  $('#titulo').textContent=TITULOS[v][0];$('#subtitulo').textContent=TITULOS[v][1];
-  $('#side').classList.remove('open');hideTip();
+  $('#hTitulo').textContent=HERO[v][0];$('#hSub').textContent=HERO[v][1];
+  hideTip();pop.style.display='none';
   (RENDER[v]||(()=>{}))();
+  if(scroll&&scrollY>200)scrollTo({top:0,behavior:'smooth'});
   try{history.replaceState(null,'','#'+v);}catch(e){}
 }
-$('#nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)ir(b.dataset.v);});
-$('#btnMenu').addEventListener('click',()=>$('#side').classList.toggle('open'));
+document.querySelectorAll('#tabs,#bnav').forEach(n=>n.addEventListener('click',e=>{const b=e.target.closest('button');if(b)ir(b.dataset.v);}));
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){if(g.dataset.go==='ranking'){rState.seg=iState.seg;rState.mod=iState.mod;}if(g.dataset.go==='simulador'){simSet(iState.seg,iState.mod,+$('#iValor').value,+$('#iPrazo').value);}ir(g.dataset.go);}});
+$('#btnMais').addEventListener('click',e=>{e.stopPropagation();$('#menu').classList.toggle('open');});
+$('#menu').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#menu').classList.remove('open');
+  ({tour:()=>{ir('inicio');setTimeout(tourStart,300);},tema:()=>tema(document.documentElement.dataset.theme==='dark'?'light':'dark'),tv:()=>tv(true),sobre:()=>ir('sobre')})[b.dataset.a]();});
 
-/* ---------- cabeçalho ---------- */
-$('#pillData').innerHTML=`<i></i>Semana de ${dt(hoje.ini)} a ${dt(hoje.fim)}`;
-$('#sideData').innerHTML=`Fonte: Banco Central (API Olinda)<br>Atualizado em ${new Date(D.atualizado).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})}`;
+$('#hWhen').innerHTML=`<i></i>Dados do Banco Central · semana de ${dt(hoje.ini)} a ${dt(hoje.fim)}`;
+$('#mData').innerHTML=`Atualizado em ${new Date(D.atualizado).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})}`;
+
+/* ---------- segmentados ---------- */
+function segCtl(id,cb){const box=$(id);box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;box.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));cb(b.dataset.s);});return ()=>box.querySelector('.on').dataset.s;}
+const setSeg=(id,s)=>document.querySelectorAll(id+' button').forEach(b=>b.classList.toggle('on',b.dataset.s===s));
+function fillMods(sel,seg,keep){const v=keep??sel.value;sel.innerHTML='';modsSeg(seg).forEach(m=>{const a=amigo(m);sel.append(new Option(a.em+' '+(a.nome===m.curto?m.curto:a.nome+' — '+m.curto),m.id));});if([...sel.options].some(o=>o.value==v))sel.value=v;}
 
 /* =========================================================
-   VISÃO GERAL
+   INÍCIO
    ========================================================= */
-function renderGeral(){
-  const pf=modsSeg('PF');
-  const nBancos=new Set();M.forEach(m=>taxas(m).forEach(t=>nBancos.add(t[0])));
-  const nTaxas=M.reduce((s,m)=>s+taxas(m).length,0);
-  const kv=(lbl,val,det,spark)=>`<div class="card kpi"><div class="lbl">${lbl}</div><div class="val tnum">${val}</div><div class="det">${det}</div>${spark||''}</div>`;
-  const rot=M.find(m=>m.seg==='PF'&&/rotativo/.test(m.curto)), vei=M.find(m=>m.seg==='PF'&&/veículo/.test(m.curto));
-  const cons=M.find(m=>m.seg==='PF'&&/INSS/.test(m.curto));
-  const spark=m=>{const h=H[m.id];return sparkline(h.mediana.slice(-24));};
-  const varTxt=m=>{const h=H[m.id].mediana;const a=h[h.length-1],b=h[0];const d=a-b;return `${d>=0?'▲':'▼'} ${nf(Math.abs(d),1)} p.p. em ${H[m.id].datas.length} meses`;};
-  $('#kpis').innerHTML=
-    kv('Instituições comparadas',nBancos.size,`${nTaxas} taxas em ${M.length} modalidades`,'')+
-    (rot?kv('Cartão rotativo (mediana)',pct(medAno(rot),0)+' <span class="small muted">a.a.</span>',varTxt(rot),spark(rot)):'')+
-    (vei?kv('Financiamento de veículo (mediana)',pct(medAno(vei),1)+' <span class="small muted">a.a.</span>',varTxt(vei),spark(vei)):'')+
-    (cons?kv('Consignado INSS (mediana)',pct(medAno(cons),1)+' <span class="small muted">a.a.</span>',varTxt(cons),spark(cons)):'');
-
-  // faixas: mais barato / mediana / mais caro, escala log
-  const linhas=pf.filter(m=>!m.imob||/prefixado/.test(m.curto)).map(m=>{const t=taxas(m).filter(x=>!x[3]);const all=taxas(m);return {m,min:(t[0]||all[0]),max:all[all.length-1],med:medAno(m)};}).sort((a,b)=>a.med-b.med);
-  const lo=Math.log10(1),hi=Math.log10(2000),Xp=v=>((Math.log10(Math.max(v,1))-lo)/(hi-lo)*100);
-  const ticks=[1,10,100,1000];
-  let h=`<div style="position:relative;margin-left:210px;height:16px">${ticks.map(t=>`<span class="ax small" style="position:absolute;left:${Xp(t)}%;transform:translateX(-50%);color:var(--ink3)">${nf(t,0)}%</span>`).join('')}</div>`;
-  linhas.forEach(l=>{
-    h+=`<div class="frow" data-m="${l.m.id}" style="display:grid;grid-template-columns:200px 1fr;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--grid);cursor:pointer">
-      <div class="nm" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(l.m.curto)}</div>
-      <div style="position:relative;height:18px">
-        ${ticks.map(t=>`<span style="position:absolute;left:${Xp(t)}%;top:0;bottom:0;width:1px;background:var(--grid)"></span>`).join('')}
-        <span style="position:absolute;left:${Xp(l.min[2])}%;width:${Math.max(.5,Xp(l.max[2])-Xp(l.min[2]))}%;top:7px;height:4px;background:var(--band);border-radius:2px"></span>
-        <span style="position:absolute;left:calc(${Xp(l.min[2])}% - 6px);top:3px;width:12px;height:12px;border-radius:50%;background:var(--good);border:2px solid var(--card)"></span>
-        <span style="position:absolute;left:calc(${Xp(l.max[2])}% - 6px);top:3px;width:12px;height:12px;border-radius:50%;background:var(--bad);border:2px solid var(--card)"></span>
-        <span style="position:absolute;left:calc(${Xp(l.med)}% - 1.5px);top:0;width:3px;height:18px;background:var(--ink);border-radius:2px"></span>
-      </div></div>`;
-  });
-  $('#faixas').innerHTML=h;
-  $('#faixas').querySelectorAll('.frow').forEach(r=>{
-    const l=linhas.find(x=>x.m.id==r.dataset.m);
-    r.addEventListener('mousemove',e=>showTip(`<b>${esc(l.m.curto)}</b><div class="ln"><span>Mais barato · ${esc(B[l.min[0]].n)}</span><span class="tnum">${pct(l.min[2])}</span></div><div class="ln"><span>Mediana do mercado</span><span class="tnum">${pct(l.med)}</span></div><div class="ln"><span>Mais caro · ${esc(B[l.max[0]].n)}</span><span class="tnum">${pct(l.max[2])}</span></div><div class="small" style="opacity:.7;margin-top:4px">Clique para ver o ranking</div>`,e.clientX,e.clientY));
-    r.addEventListener('mouseleave',hideTip);
-    r.addEventListener('click',()=>{rState.seg='PF';rState.mod=l.m.id;ir('ranking');});
-  });
-
-  // destaques
-  $('#destSub').textContent=`Semana de ${dt(hoje.ini)} a ${dt(hoje.fim)}`;
-  const it=[];
-  const add=(ic,t)=>it.push(`<div style="display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--grid)"><span style="font-size:18px">${ic}</span><div>${t}</div></div>`);
-  const diffMod=pf.filter(m=>!m.imob).map(m=>{const t=taxas(m).filter(x=>!x[3]);return {m,a:t[0],z:t[t.length-1]};}).filter(x=>x.a&&x.z);
-  if(vei){const t=taxas(vei).filter(x=>!x[3]);const c=t[0],e=t[t.length-1];const pa=pmt(30000,c[1],48),pe=pmt(30000,e[1],48);
-    add('🚗',`Num carro de <b>R$ 30 mil em 48 meses</b>, a parcela vai de <b class="tnum">${brl(pa)}</b> (${esc(B[c[0]].n)}) a <b class="tnum">${brl(pe)}</b> (${esc(B[e[0]].n)}). São <b class="tnum">${brl((pe-pa)*48)}</b> de diferença no total.`);}
-  if(rot){add('💳',`O <b>rotativo do cartão</b> tem mediana de <b class="tnum">${pct(medAno(rot),0)} ao ano</b>. Uma dívida de R$ 1.000 vira cerca de <b class="tnum">${brl(1000*Math.pow(1+median(taxas(rot).map(t=>t[1]))/100,12))}</b> em 12 meses, se não for paga.`);}
-  const che=M.find(m=>m.seg==='PF'&&/Cheque/.test(m.curto));
-  if(che){const t=taxas(che);add('🏦',`No <b>cheque especial</b>, a mediana é <b class="tnum">${pct(medAno(che),0)} ao ano</b>. O banco mais caro cobra <b class="tnum">${pct(t[t.length-1][2],0)}</b> (${esc(B[t[t.length-1][0]].n)}).`);}
-  if(cons){const t=taxas(cons);add('👵',`O <b>consignado INSS</b> é o crédito pessoal mais barato e o mais "igual": vai de <b class="tnum">${pct(t[0][2],1)}</b> a <b class="tnum">${pct(t[t.length-1][2],1)}</b> ao ano, porque tem teto definido pelo governo.`);}
-  const pes=M.find(m=>m.seg==='PF'&&m.curto==='Crédito pessoal');
-  if(pes&&cons){add('⚖️',`Quem pega <b>crédito pessoal comum</b> paga, na mediana, <b class="tnum">${nf(medAno(pes)/medAno(cons),1)}×</b> o juro do consignado INSS.`);}
-  $('#destaques').innerHTML=it.join('');
+const iState={seg:'PF',mod:null};
+const ORDEM_PF=[/veículo/,/rotativo/,/^Crédito pessoal$/,/Cheque especial/,/INSS/,/CLT/,/servidor/,/parcelado/,/Imobiliário regulado \(TR\)/,/outros bens/];
+const ORDEM_PJ=[/giro até 1 ano$/,/giro acima de 1 ano$/,/duplicatas/,/recebíveis/,/Cheque especial/,/^Conta garantida$/,/ACC/,/Vendor/];
+function chipsMods(seg){const ord=seg==='PF'?ORDEM_PF:ORDEM_PJ;const out=[];ord.forEach(r=>{const m=modsSeg(seg).find(x=>r.test(x.curto));if(m&&!out.includes(m))out.push(m);});return out;}
+segCtl('#iSeg',s=>{iState.seg=s;iState.mod=chipsMods(s)[0].id;renderInicio();});
+$('#iChips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;iState.mod=+c.dataset.m;renderInicio();});
+['#iValor','#iPrazo'].forEach(id=>$(id).addEventListener('input',renderMiniSim));
+function rangeFill(r){r.style.setProperty('--p',((r.value-r.min)/(r.max-r.min)*100)+'%');}
+function okList(m){return taxas(m).filter(x=>!x[3]);}
+function renderInicio(){
+  setSeg('#iSeg',iState.seg);
+  const lista=chipsMods(iState.seg);if(iState.mod==null||!lista.some(m=>m.id===iState.mod))iState.mod=lista[0].id;
+  $('#iChips').innerHTML=lista.map(m=>{const a=amigo(m);return `<button class="chip${m.id===iState.mod?' on':''}" data-m="${m.id}"><span class="em">${a.em}</span><b>${esc(a.nome)}</b><small>${esc(a.ds)}</small></button>`;}).join('');
+  const m=modById(iState.mod),t=taxas(m),ok=okList(m),best=ok[0]||t[0],worst=t[t.length-1],med=medAno(m),mm=medMes(m);
+  const ref=m.imob?'média de '+mesAno(A[m.id].data):'semana de '+dtc(hoje.ini)+' a '+dtc(hoje.fim);
+  $('#b1v').innerHTML=`${pctA(best[2])} <small>ao ano</small>`;$('#b1b').textContent=B[best[0]].n;$('#b1h').textContent=porCem(best[1]);
+  $('#b2v').innerHTML=`${pctA(med)} <small>ao ano</small>`;$('#b2b').textContent=`metade dos ${t.length} bancos cobra menos`;$('#b2h').textContent=porCem(mm);
+  $('#b3v').innerHTML=`${pctA(worst[2])} <small>ao ano</small>`;$('#b3b').textContent=B[worst[0]].n;$('#b3h').textContent=porCem(worst[1]);
+  // limites e padrão dos sliders por tipo
+  const a=amigo(m),iv=$('#iValor'),ip=$('#iPrazo');
+  const cfg=m.imob?[20000,1000000,10000,300000,360,240]:/rotativo|Cheque/.test(m.curto)?[100,20000,100,2000,24,12]:/INSS|CLT|servidor/.test(m.curto)?[500,100000,500,10000,96,60]:/veículo/.test(m.curto)?[5000,300000,1000,30000,72,48]:m.seg==='PJ'?[5000,1000000,5000,50000,60,24]:[500,100000,500,10000,60,24];
+  if(iv.dataset.m!=m.id){iv.min=cfg[0];iv.max=cfg[1];iv.step=cfg[2];iv.value=cfg[3];ip.max=cfg[4];ip.value=cfg[5];iv.dataset.m=m.id;}
+  renderMiniSim();
+  // top 5
+  $('#iTopSub').textContent=`${a.nome} · ${ref}`;
+  const mx=ok.length?ok[Math.min(ok.length-1,4)][2]:1;
+  $('#iTop').innerHTML=ok.slice(0,5).map((x,i)=>`<div class="bi">${avatar(x[0])}<div style="min-width:0"><div class="nm">${i+1}º ${esc(B[x[0]].n)}${i===0?'<span class="tag best">mais barato</span>':''}</div><div class="meter"><i style="width:${Math.max(8,x[2]/mx*100)}%;background:${i===0?'var(--good)':'var(--brand)'}"></i></div></div><div class="tx tnum">${pctA(x[2])}<small>${pct(x[1])} ao mês</small></div></div>`).join('');
+  // kpis
+  const nB=new Set();M.forEach(mm=>taxas(mm).forEach(x=>nB.add(x[0])));
+  $('#k1').textContent=nB.size;$('#k1d').textContent=`${M.reduce((s,mm)=>s+taxas(mm).length,0)} taxas em ${M.length} tipos de crédito`;
+  $('#k2').textContent=`${dtc(hoje.ini)} a ${dt(hoje.fim)}`;
+  const h=H[m.id].mediana,d=h[h.length-1]-h[0];
+  $('#k3l').textContent=`(${a.nome.toLowerCase()})`;
+  $('#k3').innerHTML=`<span style="color:${d>0?'var(--bad)':'var(--good)'}">${d>0?'▲ subiu':'▼ caiu'} ${nf(Math.abs(d),1)} p.p.</span>`;
+  lineChart($('#k3s'),{labels:H[m.id].datas.map(mesAno),series:[{nome:'Normal do mercado',cor:'var(--brand)',vals:h,fill:true}],height:110,compact:true});
 }
-function pmt(pv,iMes,n){const i=iMes/100;return i===0?pv/n:pv*i/(1-Math.pow(1+i,-n));}
-
-/* =========================================================
-   RANKING
-   ========================================================= */
-const rState={seg:'PF',mod:null};
-const getRSeg=segCtl('#rSeg',s=>{rState.seg=s;rState.mod=null;renderRanking();});
-['#rMod','#rBusca','#rGrandes'].forEach(id=>$(id).addEventListener(id==='#rBusca'?'input':'change',()=>{rState.mod=+$('#rMod').value;renderRanking();}));
-function renderRanking(){
-  document.querySelectorAll('#rSeg button').forEach(b=>b.classList.toggle('on',b.dataset.s===rState.seg));
-  fillMods($('#rMod'),rState.seg,rState.mod??findMod(rState.seg,rState.seg==='PF'?/veículo/:/giro até 1 ano$/));
-  const m=M.find(x=>x.id==$('#rMod').value);rState.mod=m.id;
-  const busca=$('#rBusca').value.trim().toLowerCase(),soG=$('#rGrandes').checked;
-  const t=taxas(m),med=medAno(m),mx=t[t.length-1][2];
-  const lim=Math.min(mx,med*4); // barras acima disso ficam cheias
-  $('#rTitulo').textContent=m.curto+(m.seg==='PJ'?' — empresa':'');
-  $('#rSub').innerHTML=`${esc(m.nome)} · ${m.imob?'média de '+mesAno(A[m.id].data):'semana de '+dt(hoje.ini)+' a '+dt(hoje.fim)} · ${t.length} instituições${m.pos?' · <b>pós-fixado</b>: taxa além do indexador':''}`;
-  let firstOk=t.findIndex(x=>!x[3]);
-  let h='';
-  t.forEach((x,i)=>{
-    const nm=B[x[0]].n;
-    if(soG&&!grande(x[0]))return;
-    if(busca&&!nm.toLowerCase().includes(busca))return;
-    const w=Math.min(100,x[2]/lim*100);
-    h+=`<div class="row${grande(x[0])&&!soG?' ':''}" data-i="${i}">
-      <span class="pos tnum">${i+1}º</span>
-      <span class="nm${grande(x[0])?' big':''}" title="${esc(nm)}">${esc(nm)}${i===firstOk?'<span class="tag best">mais barato</span>':''}${x[3]?'<span class="tag at">atípica</span>':''}</span>
-      <span class="bar"><i style="width:${w}%"></i><b style="left:${Math.min(100,med/lim*100)}%"></b></span>
-      <span class="tx tnum">${pct(x[2],x[2]>=100?0:2)}</span></div>`;
-  });
-  $('#rLista').innerHTML=h||'<div class="empty">Nenhum banco encontrado</div>';
-  $('#rLista').querySelectorAll('.row').forEach(r=>{const x=t[r.dataset.i];
-    r.addEventListener('mousemove',e=>showTip(`<b>${esc(B[x[0]].n)}</b><div class="ln"><span>Posição</span><span>${+r.dataset.i+1}º de ${t.length}</span></div><div class="ln"><span>Taxa ao mês</span><span class="tnum">${pct(x[1])}</span></div><div class="ln"><span>Taxa ao ano</span><span class="tnum">${pct(x[2])}</span></div><div class="ln"><span>Contra a mediana</span><span class="tnum">${x[2]>=med?'+':''}${nf((x[2]/med-1)*100,0)}%</span></div>`,e.clientX,e.clientY));
-    r.addEventListener('mouseleave',hideTip);});
-  const ok=t.filter(x=>!x[3]);
-  const linha=(a,b,c='')=>`<div style="display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--grid)"><span class="muted">${a}</span><span class="tnum" style="font-weight:600;text-align:right;${c}">${b}</span></div>`;
-  $('#rResumo').innerHTML=
-    linha('Mais barato',`${esc(B[ok[0][0]].n)}<br>${pct(ok[0][2])} a.a.`,'color:var(--good)')+
-    linha('Mediana do mercado',pct(med)+' a.a.')+
-    linha('Mais caro',`${esc(B[t[t.length-1][0]].n)}<br>${pct(t[t.length-1][2])} a.a.`,'color:var(--bad)')+
-    linha('O mais caro cobra',`${nf(t[t.length-1][2]/ok[0][2],1)}× o mais barato`)+
-    linha('Grandes bancos nesta lista',t.filter(x=>grande(x[0])).length);
-  const hh=H[m.id];
-  lineChart($('#rSpark'),{labels:hh.datas.map(mesAno),series:[{nome:'Mediana',cor:'var(--s1)',vals:hh.mediana}],height:170});
+function renderMiniSim(){
+  const m=modById(iState.mod),t=taxas(m),ok=okList(m),best=ok[0]||t[0],worst=t[t.length-1];
+  const iv=$('#iValor'),ip=$('#iPrazo'),v=+iv.value,n=+ip.value;rangeFill(iv);rangeFill(ip);
+  $('#iValorO').textContent=brl(v);$('#iPrazoO').textContent=n+(n>1?' meses':' mês');
+  const pb=pmt(v,best[1],n),pw=pmt(v,worst[1],n);
+  $('#iPb').textContent=brl(pb)+'/mês';$('#iTb').textContent=`Total: ${brl(pb*n)}`;
+  $('#iPw').textContent=brl(pw)+'/mês';$('#iTw').textContent=`Total: ${brl(pw*n)}`;
+  $('#iSave').textContent=brl((pw-pb)*n);
 }
 
 /* =========================================================
    SIMULADOR
    ========================================================= */
+let simIni=false;
+function simSet(seg,mod,v,n){$('#sSeg').value=seg;fillMods($('#sMod'),seg,mod);$('#sValor').value=v;$('#sPrazo').value=n;fillBancosSim(true);simIni=true;}
 $('#sSeg').addEventListener('change',()=>{fillMods($('#sMod'),$('#sSeg').value,findMod($('#sSeg').value,/veículo|giro até 1 ano$/));fillBancosSim(true);renderSim();});
 $('#sMod').addEventListener('change',()=>{fillBancosSim(false);renderSim();});
 ['#sValor','#sPrazo','#sBanco','#sIgnora'].forEach(id=>$(id).addEventListener('input',renderSim));
-let simIni=false;
 function fillBancosSim(reset){
-  const m=M.find(x=>x.id==$('#sMod').value);const sel=$('#sBanco');const v=reset?null:sel.value;
-  sel.innerHTML='';
+  const m=modById($('#sMod').value),sel=$('#sBanco'),v=reset?null:sel.value;sel.innerHTML='';
   const t=[...taxas(m)].sort((a,b)=>B[a[0]].n.localeCompare(B[b[0]].n,'pt-BR'));
-  const g=t.filter(x=>grande(x[0])),o=t.filter(x=>!grande(x[0]));
   const og1=el('optgroup',{label:'Bancos conhecidos'}),og2=el('optgroup',{label:'Outras instituições'});
-  g.forEach(x=>og1.append(new Option(B[x[0]].n,x[0])));o.forEach(x=>og2.append(new Option(B[x[0]].n,x[0])));
-  if(g.length)sel.append(og1);sel.append(og2);
-  const pref=t.find(x=>/^Caixa|^Banco do Brasil$|^Itaú Unibanco$/.test(B[x[0]].n));
+  t.forEach(x=>(grande(x[0])?og1:og2).append(new Option(B[x[0]].n,x[0])));
+  if(og1.children.length)sel.append(og1);sel.append(og2);
+  const pref=t.find(x=>/^Banco do Brasil$/.test(B[x[0]].n))||t.find(x=>/^Caixa|^Itaú Unibanco$|^Banco Bradesco$/.test(B[x[0]].n));
   if(v&&[...sel.options].some(o=>o.value==v))sel.value=v;else if(pref)sel.value=pref[0];
 }
 function renderSim(){
-  if(!simIni){fillMods($('#sMod'),'PF',findMod('PF',/veículo/));fillBancosSim(true);simIni=true;}
-  const m=M.find(x=>x.id==$('#sMod').value),pv=Math.max(0,+$('#sValor').value||0),n=Math.max(1,Math.round(+$('#sPrazo').value||1));
-  const t=taxas(m),ign=$('#sIgnora').checked;
-  const cand=ign?t.filter(x=>!x[3]):t;
-  const best=cand[0],worst=t[t.length-1],mine=t.find(x=>x[0]==$('#sBanco').value)||best;
-  const medM=median(t.map(x=>x[1]));
-  const card=(cls,titulo,x,nome)=>{const p=pmt(pv,x[1],n),tot=p*n;return `<div class="opt ${cls}"><h3>${titulo}</h3><div class="bk">${esc(nome)}</div><div class="pm tnum">${brl(p)}<span class="small muted" style="font-weight:400"> /mês</span></div><dl class="tnum"><dt>Taxa</dt><dd>${pct(x[1])} a.m. · ${pct(x[2],x[2]>=100?0:1)} a.a.</dd><dt>Total pago</dt><dd>${brl(tot)}</dd><dt>Só de juros</dt><dd>${brl(tot-pv)}</dd></dl></div>`;};
-  $('#sCmp').innerHTML=card('best','Mais barato',best,B[best[0]].n)+card('','Seu banco',mine,B[mine[0]].n)+card('worst','Mais caro',worst,B[worst[0]].n);
+  if(!simIni){simSet('PF',findMod('PF',/veículo/),30000,48);}
+  const m=modById($('#sMod').value),pv=Math.max(0,+$('#sValor').value||0),n=Math.max(1,Math.round(+$('#sPrazo').value||1));
+  const t=taxas(m),cand=$('#sIgnora').checked?t.filter(x=>!x[3]):t;
+  const best=cand[0]||t[0],worst=t[t.length-1],mine=t.find(x=>x[0]==$('#sBanco').value)||best,medM=medMes(m);
+  const card=(cls,titulo,x)=>{const p=pmt(pv,x[1],n),tot=p*n;return `<div class="opt ${cls}"><h3>${titulo}</h3><div class="bk">${esc(B[x[0]].n)}</div><div class="pm tnum">${brl(p)}<span class="small muted" style="font-weight:600;letter-spacing:0"> /mês</span></div><dl class="tnum"><dt>Juros</dt><dd>${pct(x[1])} ao mês · ${pctA(x[2])} ao ano</dd><dt>Você paga no total</dt><dd>${brl(tot)}</dd><dt>Só de juros</dt><dd>${brl(tot-pv)}</dd></dl></div>`;};
+  $('#sCmp').innerHTML=card('best','💚 Mais barato',best)+card('','🏦 Seu banco',mine)+card('worst','🔴 Mais caro',worst);
   const tm=pmt(pv,mine[1],n)*n,tb=pmt(pv,best[1],n)*n,tw=pmt(pv,worst[1],n)*n,tmed=pmt(pv,medM,n)*n;
   $('#sCall').innerHTML=mine[0]===best[0]
-    ?`✅ O <b>${esc(B[mine[0]].n)}</b> já é o mais barato desta lista. Comparado ao mais caro, você economiza <b>${brl(tw-tm)}</b>.`
-    :`💡 Trocando o <b>${esc(B[mine[0]].n)}</b> pelo mais barato, você economiza <b>${brl(tm-tb)}</b> em ${n} meses${tm>tmed?` e paga ${brl(tm-tmed)} a mais do que a mediana do mercado`:''}.`;
-  // lista com a parcela de todos
+    ?`<span class="em">🎉</span><div><span class="muted small">O seu banco já é o mais barato. Comparado ao mais caro, você economiza</span><b class="tnum">${brl(tw-tm)}</b></div>`
+    :`<span class="em">💰</span><div><span class="muted small">Trocando o ${esc(B[mine[0]].n)} pelo mais barato, você economiza</span><b class="tnum">${brl(tm-tb)}</b><span class="small muted">${tm>tmed?`O seu banco está ${brl(tm-tmed)} acima do normal do mercado nessa conta.`:`O seu banco está abaixo do normal do mercado. 👍`}</span></div>`;
   const lim=pmt(pv,Math.min(worst[1],medM*4),n);
-  $('#sListaSub').textContent=`${m.curto}: ${brl(pv)} em ${n} meses, ${t.length} instituições`;
-  let h='';t.forEach((x,i)=>{const p=pmt(pv,x[1],n);h+=`<div class="row${x[0]==mine[0]?' hl':''}"><span class="pos tnum">${i+1}º</span><span class="nm${grande(x[0])?' big':''}">${esc(B[x[0]].n)}${x[3]?'<span class="tag at">atípica</span>':''}</span><span class="bar"><i style="width:${Math.min(100,p/lim*100)}%"></i></span><span class="tx tnum">${brl(p)}</span></div>`;});
-  $('#sLista').innerHTML=h;
+  $('#sListaSub').textContent=`${amigo(m).nome}: ${brl(pv)} em ${n} meses · ${t.length} instituições`;
+  $('#sLista').innerHTML=t.map((x,i)=>{const p=pmt(pv,x[1],n);return `<div class="rr${x[0]==mine[0]?' hl':''}"><span class="pos tnum">${i+1}º</span><span class="nm${grande(x[0])?' big':''}">${esc(B[x[0]].n)}${x[0]==mine[0]?'<span class="tag you">seu banco</span>':''}${x[3]?'<span class="tag at">fora do normal</span>':''}</span><span class="hbar"><i style="width:${Math.min(100,p/lim*100)}%"></i></span><span class="tx tnum">${brl(p)}</span></div>`;}).join('');
 }
 
 /* =========================================================
-   EVOLUÇÃO
+   RANKING
    ========================================================= */
-const eState={seg:'PF'};
-segCtl('#eSeg',s=>{eState.seg=s;fillMods($('#eMod'),s,findMod(s,s==='PF'?/veículo/:/giro até 1 ano$/));fillBancosEvo(true);renderEvo();});
+const rState={seg:'PF',mod:null};
+segCtl('#rSeg',s=>{rState.seg=s;rState.mod=null;renderRanking();});
+$('#rMod').addEventListener('change',()=>{rState.mod=+$('#rMod').value;renderRanking();});
+$('#rBusca').addEventListener('input',renderRanking);$('#rGrandes').addEventListener('change',renderRanking);
+function renderRanking(){
+  setSeg('#rSeg',rState.seg);
+  fillMods($('#rMod'),rState.seg,rState.mod??findMod(rState.seg,rState.seg==='PF'?/veículo/:/giro até 1 ano$/));
+  const m=modById($('#rMod').value);rState.mod=m.id;
+  const q=$('#rBusca').value.trim().toLowerCase(),soG=$('#rGrandes').checked,t=taxas(m),med=medAno(m),lim=Math.min(t[t.length-1][2],med*4);
+  const a=amigo(m);
+  $('#rTitulo').textContent=a.em+' '+a.nome+(m.seg==='PJ'?' (empresa)':'');
+  $('#rSub').innerHTML=`${esc(m.nome)} · ${m.imob?'média de '+mesAno(A[m.id].data):'semana de '+dt(hoje.ini)+' a '+dt(hoje.fim)} · ${t.length} instituições${m.pos?' · <b>pós-fixado</b>: só a parte cobrada além do índice':''}`;
+  const first=t.findIndex(x=>!x[3]);
+  const rows=t.map((x,i)=>({x,i})).filter(({x})=>(!soG||grande(x[0]))&&(!q||B[x[0]].n.toLowerCase().includes(q)));
+  $('#rLista').innerHTML=rows.map(({x,i})=>`<div class="rr" data-i="${i}"><span class="pos tnum">${i+1}º</span><span class="nm${grande(x[0])?' big':''}" title="${esc(B[x[0]].n)}">${esc(B[x[0]].n)}${i===first?'<span class="tag best">mais barato</span>':''}${x[3]?'<span class="tag at">fora do normal</span>':''}</span><span class="hbar"><i style="width:${Math.min(100,x[2]/lim*100)}%"></i><b style="left:${Math.min(100,med/lim*100)}%"></b></span><span class="tx tnum">${pctA(x[2])}</span></div>`).join('')||'<div class="empty">Nenhum banco encontrado</div>';
+  $('#rLista').querySelectorAll('.rr').forEach(r=>{const x=t[r.dataset.i];
+    r.addEventListener('mousemove',e=>showTip(`<b>${esc(B[x[0]].n)}</b><div class="ln"><span>Posição</span><span>${+r.dataset.i+1}º de ${t.length}</span></div><div class="ln"><span>Juros ao mês</span><span class="tnum">${pct(x[1])}</span></div><div class="ln"><span>Juros ao ano</span><span class="tnum">${pct(x[2])}</span></div><div class="ln"><span>Comparado ao normal</span><span class="tnum">${x[2]>=med?'+':''}${nf((x[2]/med-1)*100,0)}%</span></div>`,e.clientX,e.clientY));
+    r.addEventListener('mouseleave',hideTip);});
+  const ok=okList(m),w=t[t.length-1];
+  const kv=(a,b,c='')=>`<div class="kv"><span class="muted">${a}</span><span class="tnum" style="${c}">${b}</span></div>`;
+  $('#rResumo').innerHTML=kv('💚 Mais barato',`${esc(B[ok[0][0]].n)}<br>${pctA(ok[0][2])} ao ano`,'color:var(--good)')+kv('📊 Normal do mercado',pctA(med)+' ao ano')+kv('🔴 Mais caro',`${esc(B[w[0]].n)}<br>${pctA(w[2])} ao ano`,'color:var(--bad)')+kv('O mais caro cobra',`${nf(w[2]/ok[0][2],1)}× o mais barato`)+kv('Bancos conhecidos na lista',t.filter(x=>grande(x[0])).length);
+  lineChart($('#rSpark'),{labels:H[m.id].datas.map(mesAno),series:[{nome:'Normal do mercado',cor:'var(--brand)',vals:H[m.id].mediana,fill:true}],height:180,compact:true});
+}
+
+/* =========================================================
+   MEU BANCO
+   ========================================================= */
+let bIni=false;$('#bBanco').addEventListener('change',renderBanco);
+function renderBanco(){
+  const sel=$('#bBanco');
+  if(!bIni){const c={};M.forEach(m=>taxas(m).forEach(t=>c[t[0]]=(c[t[0]]||0)+1));const ids=Object.keys(c).map(Number).sort((a,b)=>B[a].n.localeCompare(B[b].n,'pt-BR'));
+    const og1=el('optgroup',{label:'Bancos conhecidos'}),og2=el('optgroup',{label:'Outras instituições'});ids.forEach(b=>(grande(b)?og1:og2).append(new Option(`${B[b].n} (${c[b]} tipos de crédito)`,b)));sel.append(og1,og2);
+    const p=ids.find(b=>B[b].n==='Banco do Brasil');if(p!=null)sel.value=p;bIni=true;}
+  const b=+sel.value;
+  const rows=M.map(m=>{const t=taxas(m),i=t.findIndex(x=>x[0]===b);if(i<0)return null;const med=medAno(m);return {m,pos:i+1,n:t.length,x:t[i],med,dif:(t[i][2]/med-1)*100};}).filter(Boolean);
+  $('#bTitulo').innerHTML=esc(B[b].n);
+  const barato=rows.filter(r=>r.dif<0).length,s=[...rows].sort((a,c)=>a.dif-c.dif),me=s[0],pi=s[s.length-1];
+  const kv=(l,v,d)=>`<div class="card kpi"><div class="lb">${l}</div><div class="vl tnum">${v}</div><div class="ds">${d}</div></div>`;
+  $('#bKpis').innerHTML=kv('🧾 Tipos de crédito',rows.length,`de ${M.length} acompanhados`)+kv('👍 Mais barato que o normal',`${barato} de ${rows.length}`,'cobra menos que o mercado')+(me?kv('💚 Onde é mais competitivo',`<span style="font-size:18px">${amigo(me.m).em} ${esc(amigo(me.m).nome)}</span>`,`${me.pos}º de ${me.n} · ${nf(me.dif,0)}% vs normal`):'')+(pi?kv('🔴 Onde é mais caro',`<span style="font-size:18px">${amigo(pi.m).em} ${esc(amigo(pi.m).nome)}</span>`,`${pi.pos}º de ${pi.n} · ${pi.dif>=0?'+':''}${nf(pi.dif,0)}% vs normal`):'');
+  $('#bTabela').innerHTML=`<thead><tr><th>Tipo de crédito</th><th>Para</th><th class="num">Posição</th><th class="num">Ao mês</th><th class="num">Ao ano</th><th class="num">Normal do mercado</th><th class="num">Comparado ao normal</th></tr></thead><tbody>${s.map(r=>{const z=Math.abs(r.dif)<0.5;return `<tr><td>${amigo(r.m).em} ${esc(r.m.curto)}</td><td>${r.m.seg==='PF'?'Pessoa':'Empresa'}</td><td class="num">${r.pos}º de ${r.n}</td><td class="num">${pct(r.x[1])}</td><td class="num">${pct(r.x[2])}</td><td class="num">${pct(r.med)}</td><td class="num dif ${z?'':r.dif>0?'up':'dn'}">${z?'= igual':r.dif>0?'▲ +'+nf(r.dif,0)+'% mais caro':'▼ '+nf(-r.dif,0)+'% mais barato'}</td></tr>`;}).join('')}</tbody>`;
+}
+
+/* =========================================================
+   HISTÓRICO
+   ========================================================= */
+let evoIni=false;
+segCtl('#eSeg',s=>{fillMods($('#eMod'),s,findMod(s,s==='PF'?/veículo/:/giro até 1 ano$/));fillBancosEvo(true);renderEvo();});
 $('#eMod').addEventListener('change',()=>{fillBancosEvo(true);renderEvo();});
 ['#eB1','#eB2','#eB3'].forEach(id=>$(id).addEventListener('change',renderEvo));
-let evoIni=false;
 function fillBancosEvo(reset){
-  const m=M.find(x=>x.id==$('#eMod').value),hh=H[m.id];
+  const m=modById($('#eMod').value),hh=H[m.id];
   const ids=Object.keys(hh.bancos).map(Number).filter(b=>hh.bancos[b].filter(v=>v!=null).length>=3).sort((a,b)=>B[a].n.localeCompare(B[b].n,'pt-BR'));
-  const ordem=[/^Banco do Brasil$/,/^Caixa Econ/,/^Itaú Unibanco$/,/^Banco Bradesco$/,/^Banco Santander/,/^Nu/,/^Banco Inter$/];const pref=[];ordem.forEach(r=>{const b=ids.find(x=>r.test(B[x].n));if(b!=null&&!pref.includes(b))pref.push(b);});ids.filter(grande).forEach(b=>{if(!pref.includes(b))pref.push(b);});const def=[pref[0],pref[1],pref[2]];
-  ['#eB1','#eB2','#eB3'].forEach((id,k)=>{const s=$(id),v=s.value;s.innerHTML='';s.append(new Option('— banco '+(k+1)+' —',''));ids.forEach(b=>s.append(new Option(B[b].n,b)));
-    if(!reset&&[...s.options].some(o=>o.value==v))s.value=v;else s.value=def[k]??'';});
+  const ordem=[/^Banco do Brasil$/,/^Caixa Econ/,/^Itaú Unibanco$/,/^Banco Bradesco$/,/^Banco Santander/,/^Nu/,/^Banco Inter$/];const pref=[];
+  ordem.forEach(r=>{const b=ids.find(x=>r.test(B[x].n));if(b!=null&&!pref.includes(b))pref.push(b);});ids.filter(grande).forEach(b=>{if(!pref.includes(b))pref.push(b);});
+  ['#eB1','#eB2','#eB3'].forEach((id,k)=>{const s=$(id),v=s.value;s.innerHTML='';s.append(new Option('+ comparar banco '+(k+1),''));ids.forEach(b=>s.append(new Option(B[b].n,b)));if(!reset&&[...s.options].some(o=>o.value==v))s.value=v;else s.value=pref[k]??'';});
 }
 function renderEvo(){
   if(!evoIni){fillMods($('#eMod'),'PF',findMod('PF',/veículo/));fillBancosEvo(true);evoIni=true;}
-  const m=M.find(x=>x.id==$('#eMod').value),hh=H[m.id],labels=hh.datas.map(mesAno);
-  $('#eTitulo').textContent=m.curto+(m.seg==='PJ'?' — empresa':'')+(m.pos?' (parte prefixada, além do indexador)':'');
-  const cores=['var(--s1)','var(--s2)','var(--s3)'];
-  const series=[{nome:'Mediana do mercado',cor:'var(--med)',vals:hh.mediana,dash:true}];
+  const m=modById($('#eMod').value),hh=H[m.id],labels=hh.datas.map(mesAno),a=amigo(m);
+  $('#eTitulo').textContent=a.em+' '+a.nome+(m.seg==='PJ'?' (empresa)':'')+(m.pos?' — parte cobrada além do índice':'');
+  const cores=['var(--s1)','var(--s2)','var(--s3)'],series=[{nome:'Normal do mercado',cor:'var(--med)',vals:hh.mediana,dash:true}];
   ['#eB1','#eB2','#eB3'].forEach((id,k)=>{const b=$(id).value;if(b!=='')series.push({nome:B[b].n,cor:cores[k],vals:hh.bancos[b]});});
-  lineChart($('#eChart'),{labels,series,band:{min:hh.min,max:hh.max.map((v,i)=>Math.min(v,hh.mediana[i]*3))},height:360});
-  $('#eLeg').innerHTML=series.map(s=>`<span><i style="background:${s.cor}${s.dash?';background:repeating-linear-gradient(90deg,'+s.cor+' 0 5px,transparent 5px 8px)':''}"></i>${esc(s.nome)}</span>`).join('')+`<span><i class="box" style="background:var(--band)"></i>Faixa do mercado (topo limitado a 3× a mediana)</span>`;
-  // spread x selic
-  const card=$('#eSelicCard');
-  if(!D.selic||!D.selic.length){card.style.display='none';return;}
-  card.style.display='';
+  lineChart($('#eChart'),{labels,series,band:{min:hh.min,max:hh.max.map((v,i)=>Math.min(v,hh.mediana[i]*3)),maxReal:hh.max},height:360});
+  $('#eLeg').innerHTML=series.map(s=>`<span><i style="background:${s.dash?'repeating-linear-gradient(90deg,'+s.cor+' 0 5px,transparent 5px 8px)':s.cor}"></i>${esc(s.nome)}</span>`).join('')+`<span><i class="box" style="background:var(--band)"></i>Faixa do mercado</span>`;
+  const card=$('#eSelicCard');if(!D.selic||!D.selic.length){card.style.display='none';return;}card.style.display='';
   const sel=hh.datas.map(d=>{let v=null;for(const [ds,x] of D.selic){if(ds<=d)v=x;else break;}return v;});
-  lineChart($('#eSelic'),{labels,series:[{nome:'Spread (mediana − Selic)',cor:'var(--s1)',vals:hh.mediana.map((v,i)=>sel[i]==null?null:+(v-sel[i]).toFixed(2))},{nome:'Meta Selic',cor:'var(--s2)',vals:sel}],fmt:v=>nf(v,2)+' p.p.',height:240,zero:true});
+  lineChart($('#eSelic'),{labels,series:[{nome:'Spread (normal − Selic)',cor:'var(--s1)',vals:hh.mediana.map((v,i)=>sel[i]==null?null:+(v-sel[i]).toFixed(2)),fill:true},{nome:'Selic',cor:'var(--s2)',vals:sel}],fmt:v=>nf(v,2)+' p.p.',height:240,zero:true});
 }
 
 /* =========================================================
-   RAIO-X DO BANCO
-   ========================================================= */
-let bIni=false;
-$('#bBanco').addEventListener('change',renderBanco);
-function renderBanco(){
-  const sel=$('#bBanco');
-  if(!bIni){
-    const cont={};M.forEach(m=>taxas(m).forEach(t=>cont[t[0]]=(cont[t[0]]||0)+1));
-    const ids=Object.keys(cont).map(Number).sort((a,b)=>B[a].n.localeCompare(B[b].n,'pt-BR'));
-    const og1=el('optgroup',{label:'Bancos conhecidos'}),og2=el('optgroup',{label:'Outras instituições'});
-    ids.forEach(b=>(grande(b)?og1:og2).append(new Option(`${B[b].n} (${cont[b]} modalidades)`,b)));
-    sel.append(og1,og2);
-    const pref=ids.find(b=>B[b].n==='Banco do Brasil');if(pref!=null)sel.value=pref;bIni=true;
-  }
-  const b=+sel.value;
-  const rows=M.map(m=>{const t=taxas(m);const i=t.findIndex(x=>x[0]===b);if(i<0)return null;const med=medAno(m);return {m,pos:i+1,n:t.length,x:t[i],med,dif:(t[i][2]/med-1)*100};}).filter(Boolean);
-  $('#bTitulo').textContent=B[b].n;
-  const barato=rows.filter(r=>r.dif<0).length;
-  const melhor=[...rows].sort((a,c)=>a.dif-c.dif)[0],pior=[...rows].sort((a,c)=>c.dif-a.dif)[0];
-  const kv=(l,v,d)=>`<div class="card kpi"><div class="lbl">${l}</div><div class="val tnum">${v}</div><div class="det">${d}</div></div>`;
-  $('#bKpis').innerHTML=kv('Modalidades em que aparece',rows.length,`de ${M.length} acompanhadas`)+
-    kv('Abaixo da mediana',`${barato} de ${rows.length}`,'cobra menos que o mercado')+
-    (melhor?kv('Onde é mais competitivo',`<span style="font-size:18px">${esc(melhor.m.curto)}</span>`,`${melhor.pos}º de ${melhor.n} · ${nf(melhor.dif,0)}% vs mediana`):'')+
-    (pior?kv('Onde é mais caro',`<span style="font-size:18px">${esc(pior.m.curto)}</span>`,`${pior.pos}º de ${pior.n} · ${pior.dif>=0?'+':''}${nf(pior.dif,0)}% vs mediana`):'');
-  $('#bTabela').innerHTML=`<thead><tr><th>Modalidade</th><th>Tipo</th><th class="num">Posição</th><th class="num">Taxa a.m.</th><th class="num">Taxa a.a.</th><th class="num">Mediana a.a.</th><th class="num">vs mediana</th></tr></thead><tbody>${
-    rows.sort((a,c)=>a.dif-c.dif).map(r=>`<tr><td>${esc(r.m.curto)}</td><td>${r.m.seg==='PF'?'Pessoa física':'Empresa'}</td><td class="num">${r.pos}º de ${r.n}</td><td class="num">${pct(r.x[1])}</td><td class="num">${pct(r.x[2])}</td><td class="num">${pct(r.med)}</td><td class="num dif ${Math.abs(r.dif)<0.5?'':r.dif>0?'up':'dn'}">${Math.abs(r.dif)<0.5?'= ':r.dif>0?'▲ +':'▼ '}${nf(Math.abs(r.dif)<0.5?0:r.dif,0)}%</td></tr>`).join('')}</tbody>`;
-}
-
-/* =========================================================
-   TABELA COMPLETA
+   TABELA
    ========================================================= */
 let tSort={k:'mod',dir:1};
 const getTSeg=segCtl('#tSeg',()=>{fillTMod();renderTabela();});
 $('#tMod').addEventListener('change',renderTabela);$('#tBusca').addEventListener('input',renderTabela);
-function fillTMod(){const s=getTSeg(),sel=$('#tMod'),v=sel.value;sel.innerHTML='';sel.append(new Option('Todas as modalidades',''));(s?modsSeg(s):M).forEach(m=>sel.append(new Option((s?'':m.seg+' · ')+m.curto,m.id)));if([...sel.options].some(o=>o.value==v))sel.value=v;}
+function fillTMod(){const s=getTSeg(),sel=$('#tMod'),v=sel.value;sel.innerHTML='';sel.append(new Option('Todos os tipos de crédito',''));(s?modsSeg(s):M).forEach(m=>sel.append(new Option((s?'':(m.seg==='PF'?'Pessoa · ':'Empresa · '))+m.curto,m.id)));if([...sel.options].some(o=>o.value==v))sel.value=v;}
 function linhasTabela(){
-  const s=getTSeg(),mv=$('#tMod').value,q=$('#tBusca').value.trim().toLowerCase();const out=[];
-  M.forEach(m=>{if(s&&m.seg!==s)return;if(mv!==''&&m.id!=mv)return;const t=taxas(m),med=medAno(m);
-    t.forEach((x,i)=>{const nm=B[x[0]].n;if(q&&!nm.toLowerCase().includes(q))return;out.push({seg:m.seg,mod:m.curto,banco:nm,cnpj:B[x[0]].c,pos:i+1,n:t.length,am:x[1],aa:x[2],dif:(x[2]/med-1)*100,at:x[3],ref:A[m.id].data});});});
-  const k=tSort.k,d=tSort.dir;out.sort((a,b)=>(typeof a[k]==='string'?a[k].localeCompare(b[k],'pt-BR'):a[k]-b[k])*d||a.pos-b.pos);
-  return out;
+  const s=getTSeg(),mv=$('#tMod').value,q=$('#tBusca').value.trim().toLowerCase(),out=[];
+  M.forEach(m=>{if(s&&m.seg!==s)return;if(mv!==''&&m.id!=mv)return;const t=taxas(m),med=medAno(m);t.forEach((x,i)=>{const nm=B[x[0]].n;if(q&&!nm.toLowerCase().includes(q))return;out.push({seg:m.seg==='PF'?'Pessoa':'Empresa',mod:m.curto,banco:nm,cnpj:B[x[0]].c,pos:i+1,n:t.length,am:x[1],aa:x[2],dif:(x[2]/med-1)*100,at:x[3],ref:A[m.id].data});});});
+  const k=tSort.k,d=tSort.dir;out.sort((a,b)=>(typeof a[k]==='string'?a[k].localeCompare(b[k],'pt-BR'):a[k]-b[k])*d||a.pos-b.pos);return out;
 }
 function renderTabela(){
   if(!$('#tMod').options.length)fillTMod();
-  const rows=linhasTabela();
-  const cols=[['seg','Tipo'],['mod','Modalidade'],['pos','Posição',1],['banco','Instituição'],['am','Taxa a.m.',1],['aa','Taxa a.a.',1],['dif','vs mediana',1]];
+  const rows=linhasTabela(),cols=[['seg','Para'],['mod','Tipo de crédito'],['pos','Posição',1],['banco','Instituição'],['am','Ao mês',1],['aa','Ao ano',1],['dif','vs normal',1]];
   $('#tCount').textContent=`${rows.length} linhas`;
-  $('#tTabela').innerHTML=`<thead><tr>${cols.map(c=>`<th data-k="${c[0]}" class="${c[2]?'num':''}">${c[1]}${tSort.k===c[0]?(tSort.dir>0?' ▲':' ▼'):''}</th>`).join('')}</tr></thead><tbody>${
-    rows.slice(0,1500).map(r=>`<tr><td>${r.seg}</td><td>${esc(r.mod)}</td><td class="num">${r.pos}º/${r.n}</td><td>${esc(r.banco)}${r.at?'<span class="tag at">atípica</span>':''}</td><td class="num">${pct(r.am)}</td><td class="num">${pct(r.aa)}</td><td class="num dif ${r.dif>0?'up':'dn'}">${r.dif>0?'+':''}${nf(r.dif,0)}%</td></tr>`).join('')}</tbody>`;
+  $('#tTabela').innerHTML=`<thead><tr>${cols.map(c=>`<th data-k="${c[0]}" class="${c[2]?'num':''}">${c[1]}${tSort.k===c[0]?(tSort.dir>0?' ▲':' ▼'):''}</th>`).join('')}</tr></thead><tbody>${rows.slice(0,1500).map(r=>`<tr><td>${r.seg}</td><td>${esc(r.mod)}</td><td class="num">${r.pos}º/${r.n}</td><td>${esc(r.banco)}${r.at?'<span class="tag at">fora do normal</span>':''}</td><td class="num">${pct(r.am)}</td><td class="num">${pct(r.aa)}</td><td class="num dif ${Math.abs(r.dif)<0.5?'':r.dif>0?'up':'dn'}">${r.dif>0?'+':''}${nf(r.dif,0)}%</td></tr>`).join('')}</tbody>`;
   $('#tTabela').querySelectorAll('th').forEach(th=>th.addEventListener('click',()=>{const k=th.dataset.k;tSort={k,dir:tSort.k===k?-tSort.dir:1};renderTabela();}));
 }
-$('#tCsv').addEventListener('click',()=>{
-  const rows=linhasTabela();const head='tipo;modalidade;posicao;total;instituicao;cnpj8;taxa_mes;taxa_ano;vs_mediana_pct;atipica;referencia';
-  const csv=[head,...rows.map(r=>[r.seg,r.mod,r.pos,r.n,'"'+r.banco.replace(/"/g,'""')+'"',r.cnpj,nf(r.am),nf(r.aa),nf(r.dif,1),r.at?'sim':'nao',r.ref].join(';'))].join('\n');
-  const a=el('a',{href:URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv;charset=utf-8'})),download:`juros-bancos-${hoje.fim}.csv`});document.body.append(a);a.click();a.remove();
-});
+$('#tCsv').addEventListener('click',()=>{const rows=linhasTabela();const csv=['para;tipo_credito;posicao;total;instituicao;cnpj8;juros_mes;juros_ano;vs_mediana_pct;fora_do_normal;referencia',...rows.map(r=>[r.seg,r.mod,r.pos,r.n,'"'+r.banco.replace(/"/g,'""')+'"',r.cnpj,nf(r.am),nf(r.aa),nf(r.dif,1),r.at?'sim':'nao',r.ref].join(';'))].join('\n');
+  const a=el('a',{href:URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv;charset=utf-8'})),download:`juros-bancos-${hoje.fim}.csv`});document.body.append(a);a.click();a.remove();});
+
+/* =========================================================
+   CENTRAL DE AJUDA
+   ========================================================= */
+const GLOSS=[
+  ['Taxa de juros ao mês','Quanto o banco cobra por mês sobre o que você deve. 2% ao mês = R$ 2 de juros por mês a cada R$ 100.'],
+  ['Taxa de juros ao ano','A mesma taxa, somando o efeito de 12 meses de "juros sobre juros". 2% ao mês vira cerca de 26,8% ao ano.'],
+  ['Mediana (o normal do mercado)','O valor do meio: metade dos bancos cobra menos e metade cobra mais. É mais justa que a média, porque um banco muito caro não distorce o resultado.'],
+  ['CET — Custo Efetivo Total','Juros + IOF + seguros + tarifas. É o custo real do empréstimo e o banco é obrigado a informar antes de você assinar.'],
+  ['IOF','Imposto federal cobrado em empréstimos. Entra no CET, não na taxa de juros.'],
+  ['Tabela Price','Jeito de calcular em que todas as parcelas têm o mesmo valor. É o mais comum em empréstimo e financiamento de carro.'],
+  ['Consignado','Empréstimo em que a parcela é descontada direto do salário, aposentadoria ou pensão. Como o banco tem garantia de receber, os juros são menores.'],
+  ['Cartão rotativo','O que acontece quando você paga menos que o total da fatura: o resto vira dívida com um dos juros mais altos do país.'],
+  ['Cheque especial','Limite extra da conta corrente usado quando o saldo fica negativo. Muito caro, deve ser só para emergência.'],
+  ['Capital de giro','Empréstimo para a empresa pagar as contas do dia a dia (estoque, fornecedores, salários).'],
+  ['Desconto de duplicatas','A empresa recebe hoje o valor de boletos que só venceriam lá na frente, pagando juros por isso.'],
+  ['Prefixado','A taxa é combinada no começo e não muda.'],
+  ['Pós-fixado','A taxa acompanha um índice (CDI, TR, IPCA ou dólar) mais um valor fixo. O painel mostra só esse valor fixo.'],
+  ['Selic','A taxa básica de juros do Brasil, definida pelo Banco Central. Quando ela sobe, os empréstimos tendem a ficar mais caros.'],
+  ['Spread','A diferença entre o juro que o banco cobra e a Selic.'],
+  ['p.p. (pontos percentuais)','A diferença entre duas porcentagens. Se a taxa foi de 20% para 23%, subiu 3 p.p.'],
+  ['Taxa fora do normal','Taxa menor que 1/5 do normal do mercado. Costuma ser linha especial, promoção ou pouquíssimas operações.'],
+];
+const FAQ=[
+  ['Vou conseguir exatamente essa taxa?','Não necessariamente. É a média do que o banco cobrou de todos os clientes na semana. A sua taxa depende do seu perfil (renda, histórico, garantias). Use o painel para saber o que é normal e negociar.'],
+  ['Por que o meu banco não aparece?','Só aparecem as instituições que fizeram operações daquele tipo de crédito na semana e informaram ao Banco Central. Tente outro tipo de crédito ou a tela "Meu banco".'],
+  ['De onde vêm os dados? São confiáveis?','São dados oficiais do Banco Central do Brasil, que os bancos são obrigados a informar. O painel só organiza e explica.'],
+  ['De quanto em quanto tempo atualiza?','Todo dia um robô busca os dados novos. O Banco Central publica as taxas com alguns dias de atraso, por isso a semana mostrada não é a atual.'],
+  ['O que faço com essa informação?','Antes de pegar um empréstimo, compare. Se a proposta do seu banco está acima do "normal do mercado", peça uma taxa melhor ou faça uma portabilidade de crédito para outro banco (é um direito seu e é grátis).'],
+  ['Por que o cartão rotativo é tão caro?','É um crédito sem garantia nenhuma e de curto prazo, com muita inadimplência. Se não der para pagar a fatura toda, parcelar a fatura ou pegar um empréstimo pessoal costuma sair mais barato.'],
+];
+function renderAjuda(t){
+  document.querySelectorAll('#dTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  const body=$('#dBody');
+  if(t==='como'){
+    const passos=[['Escolha o tipo de crédito','Na tela Início, toque em Carro, Cartão, Empréstimo pessoal… Tudo na página muda para aquele crédito.'],['Veja o mais barato, o normal e o mais caro','Os três cartões coloridos mostram a faixa de juros do mercado.'],['Arraste os controles','Escolha quanto quer pegar e em quantas parcelas para ver a parcela e quanto você economiza.'],['Compare com o seu banco','Na aba Simular, escolha o seu banco e veja se ele está caro.'],['Explore o resto','Ranking mostra todos os bancos, Meu banco mostra onde o seu banco é bom ou ruim, e Histórico mostra se os juros subiram ou caíram.'],['Na dúvida, toque no ?','Todo quadro tem um botão ? com a explicação.']];
+    body.innerHTML=passos.map((p,i)=>`<div class="step"><span class="n">${i+1}</span><div><b>${p[0]}</b><span class="muted">${p[1]}</span></div></div>`).join('')+`<div style="display:flex;gap:10px;margin-top:18px"><button class="btn" id="dTour">🧭 Fazer o tour guiado</button></div>`;
+    $('#dTour').onclick=()=>{fecharAjuda();ir('inicio');setTimeout(tourStart,300);};
+  }else if(t==='glossario'){
+    body.innerHTML=`<input type="text" id="glBusca" placeholder="🔍 Procurar palavra…"><div id="glList"></div>`;
+    const draw=()=>{const q=$('#glBusca').value.trim().toLowerCase();$('#glList').innerHTML=GLOSS.filter(g=>!q||(g[0]+g[1]).toLowerCase().includes(q)).map(g=>`<div class="gl-item"><b>${g[0]}</b><div class="muted">${g[1]}</div></div>`).join('')||'<p class="muted">Nada encontrado.</p>';};
+    $('#glBusca').addEventListener('input',draw);draw();
+  }else{
+    body.innerHTML=FAQ.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+  }
+}
+function abrirAjuda(t='como'){renderAjuda(t);$('#dBg').style.display='block';requestAnimationFrame(()=>$('#drawer').classList.add('open'));}
+function fecharAjuda(){$('#drawer').classList.remove('open');$('#dBg').style.display='none';}
+$('#btnAjuda').addEventListener('click',()=>abrirAjuda());
+$('#dX').addEventListener('click',fecharAjuda);$('#dBg').addEventListener('click',fecharAjuda);
+$('#dTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)renderAjuda(b.dataset.t);});
+
+/* =========================================================
+   TOUR GUIADO
+   ========================================================= */
+const TOUR=[
+  {sel:null,t:'Bem-vindo à Lupa dos Juros! 👋',p:'Em 30 segundos você aprende a usar. Aqui você descobre qual banco cobra menos juros, com dados oficiais do Banco Central.'},
+  {sel:'#tourPick',t:'1. Escolha o tipo de crédito',p:'Toque no que você precisa: carro, cartão, empréstimo… Todo o painel se ajusta.'},
+  {sel:'#tourBig',t:'2. Veja a faixa de juros',p:'O mais barato, o normal do mercado e o mais caro. Se a proposta do seu banco estiver perto do vermelho, desconfie.'},
+  {sel:'#tourSim',t:'3. Faça a conta',p:'Arraste para escolher o valor e o número de parcelas e veja quanto você economiza escolhendo bem.'},
+  {sel:'#tourTop',t:'4. Os mais baratos',p:'Os 5 bancos com os menores juros. Toque em "Ver todos os bancos" para o ranking completo.'},
+  {sel:'#btnAjuda',t:'5. Precisa de ajuda?',p:'Aqui fica a central de ajuda, com glossário e dúvidas frequentes. E em cada quadro tem um botão ? com explicação.'},
+];
+let tk=0,hole=null,tcard=null;
+function tourStart(){tk=0;if(!hole){hole=el('div',{class:'tour-hole'});tcard=el('div',{class:'tour-card',role:'dialog'});document.body.append(hole,tcard);}hole.style.display=tcard.style.display='block';tourShow();}
+function tourEnd(){if(hole){hole.style.display='none';tcard.style.display='none';}try{localStorage.setItem('lupa-tour','1');}catch(e){}}
+function tourShow(){
+  const s=TOUR[tk],last=tk===TOUR.length-1;
+  tcard.innerHTML=`<h4>${s.t}</h4><p>${s.p}</p><div class="ft"><div class="dots">${TOUR.map((_,i)=>`<i class="${i===tk?'on':''}"></i>`).join('')}</div><div style="display:flex;gap:8px"><button class="btn ghost" id="tSkip">${tk===0?'Pular':'Voltar'}</button><button class="btn" id="tNext">${last?'Começar a usar':'Próximo'}</button></div></div>`;
+  $('#tSkip').onclick=()=>{if(tk===0)tourEnd();else{tk--;tourShow();}};
+  $('#tNext').onclick=()=>{if(last)tourEnd();else{tk++;tourShow();}};
+  const target=s.sel&&$(s.sel);
+  if(!target){hole.style.cssText='display:block;left:50%;top:50%;width:0;height:0';const w=tcard.offsetWidth;tcard.style.left=(innerWidth-w)/2+'px';tcard.style.top=Math.max(20,innerHeight/2-tcard.offsetHeight/2)+'px';return;}
+  const big=target.offsetHeight>innerHeight*.55;target.scrollIntoView({block:big?'start':'center',behavior:'instant'});if(big)scrollBy(0,-16);
+  requestAnimationFrame(()=>{
+    const r=target.getBoundingClientRect(),pad=8;
+    hole.style.cssText=`display:block;left:${r.left-pad}px;top:${r.top-pad}px;width:${r.width+pad*2}px;height:${r.height+pad*2}px`;
+    const w=tcard.offsetWidth,h=tcard.offsetHeight;
+    const foot=innerWidth<=1020?100:12;let top=r.bottom+16;if(top+h>innerHeight-foot)top=r.top-h-16;if(top<10)top=innerHeight-h-foot;
+    let left=r.left+r.width/2-w/2;left=Math.max(12,Math.min(left,innerWidth-w-12));
+    tcard.style.left=left+'px';tcard.style.top=top+'px';
+  });
+}
+addEventListener('resize',()=>{if(hole&&hole.style.display==='block')tourShow();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(hole&&hole.style.display==='block')tourEnd();fecharAjuda();if(document.body.classList.contains('tv'))tv(false);}});
 
 /* =========================================================
    MODO TV e TEMA
    ========================================================= */
-const RENDER={geral:renderGeral,ranking:renderRanking,simulador:renderSim,evolucao:renderEvo,banco:renderBanco,tabela:renderTabela};
+const RENDER={inicio:renderInicio,simulador:renderSim,ranking:renderRanking,banco:renderBanco,evolucao:renderEvo,tabela:renderTabela};
 let tvTimer=null,tvRaf=null;
-const TV=[
-  ()=>ir('geral'),
-  ()=>{rState.seg='PF';rState.mod=findMod('PF',/veículo/);$('#rGrandes').checked=true;ir('ranking');},
-  ()=>{rState.seg='PF';rState.mod=findMod('PF',/rotativo/);$('#rGrandes').checked=true;ir('ranking');},
-  ()=>{rState.seg='PF';rState.mod=findMod('PF',/Consignado CLT/);$('#rGrandes').checked=true;ir('ranking');},
-  ()=>ir('simulador'),
-  ()=>ir('evolucao'),
-  ()=>{rState.seg='PJ';rState.mod=findMod('PJ',/giro até 1 ano$/);$('#rGrandes').checked=true;ir('ranking');},
+const TVSEQ=[
+  ()=>{iState.seg='PF';iState.mod=findMod('PF',/veículo/);ir('inicio',false);},
+  ()=>{iState.seg='PF';iState.mod=findMod('PF',/rotativo/);ir('inicio',false);},
+  ()=>{iState.seg='PF';iState.mod=findMod('PF',/^Crédito pessoal$/);ir('inicio',false);},
+  ()=>{rState.seg='PF';rState.mod=findMod('PF',/veículo/);$('#rGrandes').checked=true;ir('ranking',false);},
+  ()=>ir('evolucao',false),
+  ()=>{iState.seg='PJ';iState.mod=findMod('PJ',/giro até 1 ano$/);ir('inicio',false);},
 ];
 function tv(on){
   document.body.classList.toggle('tv',on);clearInterval(tvTimer);cancelAnimationFrame(tvRaf);
   if(!on){$('#rGrandes').checked=false;if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});ir(atual);return;}
   try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{});}catch(e){}
-  let k=0,t0;const DUR=15000;
-  const passo=()=>{TV[k%TV.length]();k++;t0=performance.now();};
+  let k=0,t0;const DUR=15000;const passo=()=>{TVSEQ[k%TVSEQ.length]();k++;t0=performance.now();};
   const prog=now=>{$('#tvProg').style.width=Math.min(100,(now-t0)/DUR*100)+'%';tvRaf=requestAnimationFrame(prog);};
   passo();tvRaf=requestAnimationFrame(prog);tvTimer=setInterval(passo,DUR);
 }
-$('#btnTv').addEventListener('click',()=>tv(true));
 $('#tvExit').addEventListener('click',()=>tv(false));
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('tv'))tv(false);});
-function tema(t){document.documentElement.dataset.theme=t;$('#btnTema').textContent=t==='dark'?'◐ Tema claro':'◐ Tema escuro';try{localStorage.setItem('lupa-tema',t);}catch(e){}(RENDER[atual]||(()=>{}))();}
-$('#btnTema').addEventListener('click',()=>tema(document.documentElement.dataset.theme==='dark'?'light':'dark'));
+function tema(t){document.documentElement.dataset.theme=t;$('#mTema').textContent=t==='dark'?'☀️ Tema claro':'🌙 Tema escuro';try{localStorage.setItem('lupa-tema',t);}catch(e){}(RENDER[atual]||(()=>{}))();}
 try{if(localStorage.getItem('lupa-tema')==='dark')tema('dark');}catch(e){}
-let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(atual==='evolucao'||atual==='ranking')RENDER[atual]();},150);});
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(['inicio','evolucao','ranking'].includes(atual))RENDER[atual]();},150);});
 
-ir(TITULOS[location.hash.slice(1)]?location.hash.slice(1):'geral');
+ir(HERO[location.hash.slice(1)]?location.hash.slice(1):'inicio',false);
+let jaViu=false;try{jaViu=localStorage.getItem('lupa-tour')==='1';}catch(e){}
+if(!jaViu&&!/notour/.test(location.search))setTimeout(tourStart,700);
 })();
 </script>
 </body>
