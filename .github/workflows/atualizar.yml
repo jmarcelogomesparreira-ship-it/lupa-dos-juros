@@ -11,15 +11,18 @@ permissions:
 jobs:
   atualizar:
     runs-on: ubuntu-latest
+    timeout-minutes: 40
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
       - name: Coletar dados do Banco Central
-        run: python coleta.py
+        # se a API do BC estiver fora (502/503), espera 10 min e tenta de novo
+        run: |
+          python coleta.py || { echo "::warning::BC instável, nova tentativa em 10 min"; sleep 600; python coleta.py; }
 
       - name: Salvar se mudou
         run: |

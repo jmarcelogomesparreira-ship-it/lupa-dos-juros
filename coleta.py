@@ -6,6 +6,7 @@ Uso:  python coleta.py            (precisa de internet)
 Roda sozinho todo dia pelo GitHub Actions (.github/workflows/atualizar.yml).
 """
 import json
+import time
 import re
 import statistics
 import sys
@@ -55,15 +56,19 @@ SIGLAS = {"S.A.", "S/A", "SA", "BV", "BRB", "BTG", "BMG", "XP", "C6", "CCB", "BN
           "FIDC", "LTDA", "LTDA.", "SCFI", "CFI", "II", "III"}
 
 
-def get_json(url, tentativas=3):
+def get_json(url, tentativas=6):
     ultimo = None
-    for _ in range(tentativas):
+    for n in range(tentativas):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "comparador-juros/1.0"})
             with urllib.request.urlopen(req, timeout=120) as r:
                 return json.loads(r.read().decode("utf-8"))
-        except Exception as e:  # rede instável do BC: tenta de novo
+        except Exception as e:  # rede instável do BC (502/503/timeout): espera e tenta de novo
             ultimo = e
+            if n < tentativas - 1:
+                espera = min(10 * 2 ** n, 120)  # 10s, 20s, 40s, 80s, 120s
+                print(f"   ⚠ {e} — nova tentativa em {espera}s ({n + 2}/{tentativas})", flush=True)
+                time.sleep(espera)
     raise ultimo
 
 
